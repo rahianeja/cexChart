@@ -1,34 +1,44 @@
 import { Component } from '@angular/core';
-import { NavController } from 'ionic-angular';
+import { NavController, NavParams } from 'ionic-angular';
 import { AlertController } from 'ionic-angular';
+import * as $ from "jquery";
 
 @Component({
   selector: 'page-gameplay',
   templateUrl: 'gameplay.html'
 })
+
 export class Gameplay {
 
-  constructor(public navCtrl: NavController, public alertCtrl: AlertController) {
+  constructor(public navCtrl: NavController, public navParam: NavParams, public alertCtrl: AlertController) {
 
+    this.loadImages = function () {
+      for (var i = 0; i < 16; i++) {
+        this.images.push({ id: i, src: "assets/imgs/img/" + puzzleFolder + "/text" + i + ".png" });
+      }
+      this.images = shuffle(this.images);
+    }
+    this.loadImages();
+    
   }
-timer:any;
-isHidden:any;
-params:any;
-puzzleItem:any;
-images:any;
-loadImages:any;
-checkPuzzleCracked:any;
-reload:any;
-goHome:any;
-viewImage:any;
-current:any;
-onDragLeft:any;
-onDragRight:any;
-onDragUp:any;
-onDragDown:any;
+  timer: any;
+  isHidden: any;
+  params = {};
+  puzzleItem: any;
+  images: any;
+  loadImages: any;
+  checkPuzzleCracked: any;
+  reload: any;
+  goHome: any;
+  viewImage: any;
+  current: any;
+  onDragLeft: any;
+  onDragRight: any;
+  onDragUp: any;
+  onDragDown: any;
 
 
-ngOnInit(){
+  ngOnInit() {
     // if(Chats.adReady){
     //   if(window.AdMob) AdMob.showInterstitial();
     // }
@@ -55,15 +65,17 @@ ngOnInit(){
     //
     //   }
 
-
+    this.puzzleItem = this.navParam.data.puzzleItem;
+    // this.params.isTimeBased = this.navParam.data.isTimeBased
+    // this.params.isTimeBased = false;
     var myInterval = null;
     // $ionicTabsDelegate.showBar(false);
 
     this.timer = "05:00";
-    this.isHidden = this.params.isTimeBased;
+    this.isHidden = this.navParam.data.isTimeBased;
     // $scope.$digest();
     setTimeout(function () {
-      if (this.params.isTimeBased) {
+      if (this.isHidden) {
         var fiveMinutes = 60 * 5,
           display = document.querySelector('.timerStyle');
         startTimer(fiveMinutes, display);
@@ -74,7 +86,7 @@ ngOnInit(){
 
 
     function startTimer(duration, display) {
-      var timer:any = duration, minutes, seconds;
+      var timer: any = duration, minutes, seconds;
       myInterval = setInterval(function () {
         minutes = timer / 60;
         seconds = timer % 60;
@@ -103,13 +115,6 @@ ngOnInit(){
       //o[14] = temp;
       return o;
     }
-    this.loadImages = function () {
-      for (var i = 0; i < 16; i++) {
-        this.images.push({ id: i, src: "img/" + puzzleFolder + "/text" + i + ".png" });
-      }
-      this.images = shuffle(this.images);
-    }
-
     this.checkPuzzleCracked = function () {
       for (var i = 0; i < this.images.length - 1; i++) {
         if (this.images[i].id >= this.images[i + 1].id) {
@@ -150,7 +155,7 @@ ngOnInit(){
 
 
     this.onDragLeft = function (index) {
-      var flag:any;
+      var flag: any;
       $('img[src$="' + this.images[index].src + '"]').on('touchend', function () {
         flag = 0;
       })
@@ -199,6 +204,7 @@ ngOnInit(){
 
 
     this.onDragRight = function (index) {
+      var flag: any;
       $('img[src$="' + this.images[index].src + '"]').on('touchend', function () {
         flag = 0;
       })
@@ -206,31 +212,31 @@ ngOnInit(){
       if (flag == 0) {
         // if($scope.images[index+1].src == "img/"+puzzleFolder+"/text"+15+".png"){
         if (1) {
-          var toSrc = $scope.images[index + 1].src;
-          var toId = $scope.images[index + 1].id;
-          $scope.images[index + 1].src = $scope.images[index].src;
-          $scope.images[index + 1].id = $scope.images[index].id;
-          $scope.images[index].src = toSrc;
-          $scope.images[index].id = toId;
+          var toSrc = this.images[index + 1].src;
+          var toId = this.images[index + 1].id;
+          this.images[index + 1].src = this.images[index].src;
+          this.images[index + 1].id = this.images[index].id;
+          this.images[index].src = toSrc;
+          this.images[index].id = toId;
 
-          $('img[src$="' + $scope.images[index].src + '"]').addClass('animated slideInLeft');
-          $('img[src$="' + $scope.images[index + 1].src + '"]').addClass('animated slideInRight');
+          $('img[src$="' + this.images[index].src + '"]').addClass('animated slideInLeft');
+          $('img[src$="' + this.images[index + 1].src + '"]').addClass('animated slideInRight');
           setTimeout(function () {
-            $('img[src$="' + $scope.images[index].src + '"]').removeAttr('class');
-            $('img[src$="' + $scope.images[index + 1].src + '"]').removeAttr('class');
+            $('img[src$="' + this.images[index].src + '"]').removeAttr('class');
+            $('img[src$="' + this.images[index + 1].src + '"]').removeAttr('class');
           }, 900);
 
-          if (checkPuzzleCracked()) {
+          if (this.checkPuzzleCracked()) {
             showAlert();
           }
           var audio = new Audio('img/swipe.mp3');
           audio.play();
         } else {
-          $('img[src$="' + $scope.images[index + 1].src + '"]').addClass('animated tada');
-          $('img[src$="' + $scope.images[index].src + '"]').addClass('animated tada');
+          $('img[src$="' + this.images[index + 1].src + '"]').addClass('animated tada');
+          $('img[src$="' + this.images[index].src + '"]').addClass('animated tada');
           setTimeout(function () {
-            $('img[src$="' + $scope.images[index + 1].src + '"]').removeClass('animated tada');
-            $('img[src$="' + $scope.images[index].src + '"]').removeClass('animated tada');
+            $('img[src$="' + this.images[index + 1].src + '"]').removeClass('animated tada');
+            $('img[src$="' + this.images[index].src + '"]').removeClass('animated tada');
           }, 3000);
           var audio = new Audio('img/noswipe.mp3');
           audio.play();
@@ -242,39 +248,40 @@ ngOnInit(){
     }
 
     this.onDragUp = function (index) {
-      $('img[src$="' + $scope.images[index].src + '"]').on('touchend', function () {
+      var flag: any;
+      $('img[src$="' + this.images[index].src + '"]').on('touchend', function () {
         flag = 0;
       })
 
       if (flag == 0) {
-        // if($scope.images[index-4].src == "img/"+puzzleFolder+"/text"+15+".png"){
+        // if(this.images[index-4].src == "img/"+puzzleFolder+"/text"+15+".png"){
         if (1) {
-          var toSrc = $scope.images[index - 4].src;
-          var toId = $scope.images[index - 4].id;
-          $scope.images[index - 4].src = $scope.images[index].src;
-          $scope.images[index - 4].id = $scope.images[index].id;
-          $scope.images[index].src = toSrc;
-          $scope.images[index].id = toId;
+          var toSrc = this.images[index - 4].src;
+          var toId = this.images[index - 4].id;
+          this.images[index - 4].src = this.images[index].src;
+          this.images[index - 4].id = this.images[index].id;
+          this.images[index].src = toSrc;
+          this.images[index].id = toId;
 
-          $('img[src$="' + $scope.images[index].src + '"]').addClass('animated slideInUp');
-          $('img[src$="' + $scope.images[index - 4].src + '"]').addClass('animated slideInDown');
+          $('img[src$="' + this.images[index].src + '"]').addClass('animated slideInUp');
+          $('img[src$="' + this.images[index - 4].src + '"]').addClass('animated slideInDown');
           setTimeout(function () {
-            $('img[src$="' + $scope.images[index].src + '"]').removeAttr('class');
-            $('img[src$="' + $scope.images[index - 4].src + '"]').removeAttr('class');
+            $('img[src$="' + this.images[index].src + '"]').removeAttr('class');
+            $('img[src$="' + this.images[index - 4].src + '"]').removeAttr('class');
           }, 900);
 
 
-          if (checkPuzzleCracked()) {
+          if (this.checkPuzzleCracked()) {
             showAlert();
           }
           var audio = new Audio('img/swipe.mp3');
           audio.play();
         } else {
-          $('img[src$="' + $scope.images[index - 4].src + '"]').addClass('animated tada');
-          $('img[src$="' + $scope.images[index].src + '"]').addClass('animated tada');
+          $('img[src$="' + this.images[index - 4].src + '"]').addClass('animated tada');
+          $('img[src$="' + this.images[index].src + '"]').addClass('animated tada');
           setTimeout(function () {
-            $('img[src$="' + $scope.images[index - 4].src + '"]').removeClass('animated tada');
-            $('img[src$="' + $scope.images[index].src + '"]').removeClass('animated tada');
+            $('img[src$="' + this.images[index - 4].src + '"]').removeClass('animated tada');
+            $('img[src$="' + this.images[index].src + '"]').removeClass('animated tada');
           }, 3000);
 
           var audio = new Audio('img/noswipe.mp3');
@@ -286,38 +293,39 @@ ngOnInit(){
     }
 
     this.onDragDown = function (index) {
-      $('img[src$="' + $scope.images[index].src + '"]').on('touchend', function () {
+      var flag: any;
+      $('img[src$="' + this.images[index].src + '"]').on('touchend', function () {
         flag = 0;
       })
 
       if (flag == 0) {
-        // if($scope.images[index+4].src == "img/"+puzzleFolder+"/text"+15+".png"){
+        // if(this.images[index+4].src == "img/"+puzzleFolder+"/text"+15+".png"){
         if (1) {
-          var toSrc = $scope.images[index + 4].src;
-          var toId = $scope.images[index + 4].id;
-          $scope.images[index + 4].src = $scope.images[index].src;
-          $scope.images[index + 4].id = $scope.images[index].id;
-          $scope.images[index].src = toSrc;
-          $scope.images[index].id = toId;
+          var toSrc = this.images[index + 4].src;
+          var toId = this.images[index + 4].id;
+          this.images[index + 4].src = this.images[index].src;
+          this.images[index + 4].id = this.images[index].id;
+          this.images[index].src = toSrc;
+          this.images[index].id = toId;
 
-          $('img[src$="' + $scope.images[index].src + '"]').addClass('animated slideInDown');
-          $('img[src$="' + $scope.images[index + 4].src + '"]').addClass('animated slideInUp');
+          $('img[src$="' + this.images[index].src + '"]').addClass('animated slideInDown');
+          $('img[src$="' + this.images[index + 4].src + '"]').addClass('animated slideInUp');
           setTimeout(function () {
-            $('img[src$="' + $scope.images[index].src + '"]').removeAttr('class');
-            $('img[src$="' + $scope.images[index + 4].src + '"]').removeAttr('class');
+            $('img[src$="' + this.images[index].src + '"]').removeAttr('class');
+            $('img[src$="' + this.images[index + 4].src + '"]').removeAttr('class');
           }, 3000);
 
-          if (checkPuzzleCracked()) {
+          if (this.checkPuzzleCracked()) {
             showAlert();
           }
           var audio = new Audio('img/swipe.mp3');
           audio.play();
         } else {
-          $('img[src$="' + $scope.images[index + 4].src + '"]').addClass('animated tada');
-          $('img[src$="' + $scope.images[index].src + '"]').addClass('animated tada');
+          $('img[src$="' + this.images[index + 4].src + '"]').addClass('animated tada');
+          $('img[src$="' + this.images[index].src + '"]').addClass('animated tada');
           setTimeout(function () {
-            $('img[src$="' + $scope.images[index + 4].src + '"]').removeClass('animated tada');
-            $('img[src$="' + $scope.images[index].src + '"]').removeClass('animated tada');
+            $('img[src$="' + this.images[index + 4].src + '"]').removeClass('animated tada');
+            $('img[src$="' + this.images[index].src + '"]').removeClass('animated tada');
           }, 3000);
           var audio = new Audio('img/noswipe.mp3');
           audio.play();
@@ -363,7 +371,7 @@ ngOnInit(){
     //   }
     // }
 
-    
+
 
     this.reload = function () {
       clearInterval(myInterval);
@@ -385,9 +393,9 @@ ngOnInit(){
     }
 
     function handHandler() {
-      var handLeftPos = $("img[ng-src$='img/" + puzzleFolder + "/text15.png']").offset().left;
+      var handLeftPos = $("img[ng-src$='assets/imgs/img/img/" + puzzleFolder + "/text15.png']").offset().left;
 
-      var handTopPos = $("img[ng-src$='img/" + puzzleFolder + "/text15.png']").offset().top;
+      var handTopPos = $("img[ng-src$='assets/imgs/img/img/" + puzzleFolder + "/text15.png']").offset().top;
 
       var posFlag = "left";
 
@@ -403,33 +411,23 @@ ngOnInit(){
 
       var elem = $(".handCls");
 
-      if (posFlag === "right") {
-        var id = setInterval(frame, 4);
-        function frame() {
-          if (startHandLeftPos == handLeftPos) {
-            setTimeout(function () {
-              $(".handCls").css({ visibility: "hidden" });
-            }, 800);
-            clearInterval(id);
-          } else {
-            startHandLeftPos--;
-            $(".handCls").css({ left: startHandLeftPos, top: startHandTopPos });
-          }
+      function frame(method) {
+        if (startHandLeftPos == handLeftPos) {
+          setTimeout(function () {
+            $(".handCls").css({ visibility: "hidden" });
+          }, 800);
+          clearInterval(id);
+        } else {
+          if (method) { startHandLeftPos-- }
+          else { startHandLeftPos++ }
+          $(".handCls").css({ left: startHandLeftPos, top: startHandTopPos });
         }
-      } else {
-        var id = setInterval(frame, 4);
+      }
 
-        function frame() {
-          if (startHandLeftPos == handLeftPos) {
-            setTimeout(function () {
-              $(".handCls").css({ visibility: "hidden" });
-            }, 800);
-            clearInterval(id);
-          } else {
-            startHandLeftPos++;
-            $(".handCls").css({ left: startHandLeftPos, top: startHandTopPos });
-          }
-        }
+      if (posFlag === "right") {
+        var id = setInterval(frame(true), 4);
+      } else {
+        var id = setInterval(frame(false), 4);
       }
       // transform: translate3d(20px, 20px, 0px);
     }

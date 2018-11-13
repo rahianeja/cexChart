@@ -34,13 +34,16 @@ export class GameTypePage {
   normalGame = function () {
     var audio = new Audio('assets/imgs/img/btn.mp3');
     audio.play();
-    this.navCtrl.push(Gameplay)
+    this.navCtrl.push(Gameplay, {
+      isTimeBased: false,
+      puzzleItem: this.navParam.data.level
+    })
   }
 
   back = function () {
     var audio = new Audio('assets/imgs/img/btn.mp3');
     audio.play();
-    this.navCtrl.pop(GameTypePage)
+    this.navCtrl.push(GameTypePage)
   }
   timeGame = function () {
     var audio = new Audio('assets/imgs/img/btn.mp3');

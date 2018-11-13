@@ -1,22 +1,22 @@
 <!-- <ion-view view-title="Puzzle" cache-view="false"> -->
-    <ion-content ng-init="loadImages()" scroll="false" class="bgColorLinen">
+    <ion-content scroll="false" class="bgColorLinen">
           <div ng-if="isHidden" id="timer"><span class="timerStyle">{{timer}}</span></div>
-      <div class="row" ng-repeat="image in images" ng-if="$index % 4 === 0">
-            <div class="col col-25" ng-if="$index < images.length" on-drag-left="onDragLeft($index)" on-drag-down="onDragDown($index)"
-            on-drag-up="onDragUp($index)" on-drag-right="onDragRight($index)">
-                <img src="{{images[$index].src}}" width="100%" >
+      <div class="row" ng-repeat="image in images; let i=index" ng-if="i % 4 === 0">
+            <div class="col col-25" ng-if="i < images.length" on-drag-left="onDragLeft(i)" on-drag-down="onDragDown(i)"
+            on-drag-up="onDragUp(i)" on-drag-right="onDragRight(i)">
+                <img src="{{images[i].src}}" width="100%" >
             </div>
-            <div class="col col-25" ng-if="$index + 1 < images.length" on-drag-left="onDragLeft($index+1)" on-drag-down="onDragDown($index+1)"
-            on-drag-up="onDragUp($index+1)" on-drag-right="onDragRight($index+1)">
-                <img src="{{images[$index + 1].src}}" width="100%" >
+            <div class="col col-25" ng-if="i + 1 < images.length" on-drag-left="onDragLeft(i+1)" on-drag-down="onDragDown(i+1)"
+            on-drag-up="onDragUp(i+1)" on-drag-right="onDragRight(i+1)">
+                <img src="{{images[i + 1].src}}" width="100%" >
             </div>
-            <div class="col col-25" ng-if="$index + 2 < images.length" on-drag-left="onDragLeft($index+2)" on-drag-down="onDragDown($index+2)"
-            on-drag-up="onDragUp($index+2)" on-drag-right="onDragRight($index+2)">
-                <img src="{{images[$index + 2].src}}" width="100%" >
+            <div class="col col-25" ng-if="i + 2 < images.length" on-drag-left="onDragLeft(i+2)" on-drag-down="onDragDown(i+2)"
+            on-drag-up="onDragUp(i+2)" on-drag-right="onDragRight(i+2)">
+                <img src="{{images[i + 2].src}}" width="100%" >
             </div>
-            <div class="col col-25" ng-if="$index + 3 < images.length" on-drag-left="onDragLeft($index+3)" on-drag-down="onDragDown($index+3)"
-            on-drag-up="onDragUp($index+3)" on-drag-right="onDragRight($index+3)">
-                <img src="{{images[$index + 3].src}}" width="100%" >
+            <div class="col col-25" ng-if="i + 3 < images.length" on-drag-left="onDragLeft(i+3)" on-drag-down="onDragDown(i+3)"
+            on-drag-up="onDragUp(i+3)" on-drag-right="onDragRight(i+3)">
+                <img src="{{images[i + 3].src}}" width="100%" >
             </div>
         </div>
         <div class="row">
