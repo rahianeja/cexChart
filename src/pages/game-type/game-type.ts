@@ -1,5 +1,6 @@
 import { Component } from '@angular/core';
 import { NavController, NavParams } from 'ionic-angular';
+import { Gameplay } from '../gameplay/gameplay';
 
 /**
  * Generated class for the GameTypePage page.
@@ -30,15 +31,21 @@ export class GameTypePage {
     this.puzzleImage = "assets/imgs/img/" + this.navParam.data.level + "/main.png";
   }
   
-  // $scope.back = function () {
-  //   var audio = new Audio('img/btn.mp3');
-  //   audio.play();
-  //   $state.go('tab.chats');
-  // }
-  // $scope.timeGame = function () {
-  //   var audio = new Audio('img/btn.mp3');
-  //   audio.play();
-  //   $state.go('tab.chats', { isTimeBased: true });
-  // }
+  normalGame = function () {
+    var audio = new Audio('assets/imgs/img/btn.mp3');
+    audio.play();
+    this.navCtrl.push(Gameplay)
+  }
+
+  back = function () {
+    var audio = new Audio('assets/imgs/img/btn.mp3');
+    audio.play();
+    this.navCtrl.pop(GameTypePage)
+  }
+  timeGame = function () {
+    var audio = new Audio('assets/imgs/img/btn.mp3');
+    audio.play();
+    this.navCtrl.pop(GameTypePage)
+  }
 
 }

@@ -1,0 +1,40 @@
+<!-- <ion-view view-title="Puzzle" cache-view="false"> -->
+    <ion-content ng-init="loadImages()" scroll="false" class="bgColorLinen">
+          <div ng-if="isHidden" id="timer"><span class="timerStyle">{{timer}}</span></div>
+      <div class="row" ng-repeat="image in images" ng-if="$index % 4 === 0">
+            <div class="col col-25" ng-if="$index < images.length" on-drag-left="onDragLeft($index)" on-drag-down="onDragDown($index)"
+            on-drag-up="onDragUp($index)" on-drag-right="onDragRight($index)">
+                <img src="{{images[$index].src}}" width="100%" >
+            </div>
+            <div class="col col-25" ng-if="$index + 1 < images.length" on-drag-left="onDragLeft($index+1)" on-drag-down="onDragDown($index+1)"
+            on-drag-up="onDragUp($index+1)" on-drag-right="onDragRight($index+1)">
+                <img src="{{images[$index + 1].src}}" width="100%" >
+            </div>
+            <div class="col col-25" ng-if="$index + 2 < images.length" on-drag-left="onDragLeft($index+2)" on-drag-down="onDragDown($index+2)"
+            on-drag-up="onDragUp($index+2)" on-drag-right="onDragRight($index+2)">
+                <img src="{{images[$index + 2].src}}" width="100%" >
+            </div>
+            <div class="col col-25" ng-if="$index + 3 < images.length" on-drag-left="onDragLeft($index+3)" on-drag-down="onDragDown($index+3)"
+            on-drag-up="onDragUp($index+3)" on-drag-right="onDragRight($index+3)">
+                <img src="{{images[$index + 3].src}}" width="100%" >
+            </div>
+        </div>
+        <div class="row">
+        <div class="col text-center">
+          <hr>
+          <!-- <div class="ion-information-circled brownText"> -->
+            <!-- <b>*Drag each block towards white box.</b> -->
+          <!-- </div> -->
+          <div class="text-center padding">
+          <Button class=" button btnStart  icon ion-arrow-expand" ng-click="viewImage()"> View Original Image</Button>
+        </div>
+          <div class="text-center padding">
+          <Button ng-hide = "isHidden" class=" button btnStart icon ion-refresh" ng-click="reload()"> Restart</Button>
+          <Button class=" button btnStart icon ion-home" ng-click="goHome()"> Home</Button>
+        </div>
+        </div>
+      </div>
+      <img width = "100px" height="100px" class = "handCls" src = "img/handup.png">
+    </ion-content>
+  <!-- </ion-view> -->
+  

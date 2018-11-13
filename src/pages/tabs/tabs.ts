@@ -1,7 +1,7 @@
 import { Component } from '@angular/core';
 
 
-import { ContactPage } from '../contact/contact';
+import { Gameplay } from '../gameplay/gameplay';
 import { HomePage } from '../home/home';
 
 @Component({
@@ -10,7 +10,7 @@ import { HomePage } from '../home/home';
 export class TabsPage {
 
   tab1Root = HomePage;
-  tab3Root = ContactPage;
+  tab3Root = Gameplay;
 
   constructor() {
 

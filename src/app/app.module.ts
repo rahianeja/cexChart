@@ -3,7 +3,7 @@ import { BrowserModule } from '@angular/platform-browser';
 import { IonicApp, IonicModule, IonicErrorHandler } from 'ionic-angular';
 import { MyApp } from './app.component';
 
-import { ContactPage } from '../pages/contact/contact';
+import { Gameplay } from '../pages/gameplay/gameplay';
 import { HomePage } from '../pages/home/home';
 import { TabsPage } from '../pages/tabs/tabs';
 import { GameTypePage } from '../pages/game-type/game-type'
@@ -16,7 +16,7 @@ import { AdMobFree } from '@ionic-native/admob-free';
 @NgModule({
   declarations: [
     MyApp,
-    ContactPage,
+    Gameplay,
     GameTypePage,
     HomePage,
     TabsPage
@@ -28,7 +28,7 @@ import { AdMobFree } from '@ionic-native/admob-free';
   bootstrap: [IonicApp],
   entryComponents: [
     MyApp,
-    ContactPage,
+    Gameplay,
     GameTypePage,
     HomePage,
     TabsPage
