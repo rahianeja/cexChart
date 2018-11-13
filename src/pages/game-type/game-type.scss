@@ -1,3 +1,82 @@
-page-game-type {
-
-}
+.col{
+    padding:0;
+  }
+  .row{
+    padding:0;
+  }
+  #timer{
+    text-align: center;
+    font-size: 3em;
+    /* position: absolute; */
+    height: 35px;
+    color: firebrick;
+    padding-top: 7px;
+    bottom: 50px;
+  }
+  .timerStyle{
+      /* border: 1px solid; */
+  }
+  .gameThumbs{
+    width:100%;
+    /* border: 3px solid black; */
+  padding: 3px;
+  background: darkcyan;
+  }
+  .title{
+    text-align:center !important;
+    color: white !important;
+  }
+  .bar{
+    background-color: #424242 !important;
+  }
+  .whtLambo{
+      /* background-color: #202020; */
+  }
+  .raceLambo{
+      /* background-color: #313131; */
+  }
+  .tronLambo{
+    /* background-color: #424242; */
+  }
+  .consoleLambo{
+      /* background-color: #525252; */
+  }
+  
+  .steerLambo{
+      /* background-color: #626262; */
+  }
+  .topSpan{
+    position: absolute;
+  right: 10px;
+  }
+  .bottomConsole{
+  
+  }
+  .mainBg{
+  background-image: url('../../img/background.png');
+  background-image: url(../../img/background.png);
+  background-repeat: no-repeat;
+  background-size: cover;
+  }
+  .bgColorLinen{
+  background-color: linen;
+  }
+  .brownText{
+    color:brown;
+  }
+  .containerImg{
+    position: relative;
+  }
+  .imgPlay{
+    position: absolute;
+    bottom: 7px;
+    right: 1px;
+    height: 6em;
+  }
+  .btnStart{
+    background-color: #F9D967;
+  }
+  .btnLevels{
+    font-size: 30px;
+    border: 3px solid;
+  }

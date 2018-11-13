@@ -31,8 +31,76 @@ export class HomePage {
     })
     .catch(e => console.log(e));
 
+    // this.navCtrl.push(GameTypePage, {
+    //   level: "1"
+    // })
+  }
+
+  whtLambo = function () {
+    console.log("clicked White lambo")
+    var audio = new Audio('assets/imgs/img/btn.mp3');
+    audio.play();
     this.navCtrl.push(GameTypePage, {
-      level: "1"
+      level: "whtLambo"
+    })
+  }
+  raceLambo = function () {
+    
+    var audio = new Audio('img/btn.mp3');
+    audio.play();
+    this.navCtrl.push(GameTypePage, {
+      level: "raceLambo"
+    })
+  }
+  tronLambo = function () {
+    
+    var audio = new Audio('img/btn.mp3');
+    audio.play();
+    this.navCtrl.push(GameTypePage, {
+      level: "tronLambo"
+    })
+  }
+  consoleLambo = function () {
+    
+    var audio = new Audio('img/btn.mp3');
+    audio.play();
+    this.navCtrl.push(GameTypePage, {
+      level: "consoleLambo"
+    })
+  }
+  steerLambo = function () {
+    
+    var audio = new Audio('img/btn.mp3');
+    audio.play();
+    this.navCtrl.push(GameTypePage, {
+      level: "steerLambo"
+    })
+  }
+
+  lvl6 = function () {
+    
+    var audio = new Audio('img/btn.mp3');
+    audio.play();
+    this.navCtrl.push(GameTypePage, {
+      level: "lvl6"
+    })
+  }
+
+  lvl7 = function () {
+    
+    var audio = new Audio('img/btn.mp3');
+    audio.play();
+    this.navCtrl.push(GameTypePage, {
+      level: "lvl7"
+    })
+  }
+
+  lvl8 = function () {
+    
+    var audio = new Audio('img/btn.mp3');
+    audio.play();
+    this.navCtrl.push(GameTypePage, {
+      level: "lvl8"
     })
   }
 }

@@ -1,17 +1,64 @@
-<ion-header>
-  <ion-navbar>
-    <ion-title>Home</ion-title>
-  </ion-navbar>
-</ion-header>
-
-<ion-content padding>
-  <h2>Welcome to Ionic!</h2>
-  <p>
-    This starter project comes with simple tabs-based layout for apps
-    that are going to primarily use a Tabbed UI. Rohit TEst
-  </p>
-  <p>
-    Take a look at the <code>src/pages/</code> directory to add or change tabs,
-    update any existing page or create new pages.
-  </p>
-</ion-content>
+<!-- <ion-view view-title="Select Level" class="title"> -->
+  <ion-content class="padding mainBg">
+    
+        <div class="row">
+        <div class="col">
+            <div class="text-center steerLambo containerImg">
+                <img src="assets/imgs/img/steerLambo/main.png" class="gameThumbs" (click)="steerLambo()" >
+                <img src="assets/imgs/img/play.png" class="imgPlay"  (click)="steerLambo()">
+                  <!--<span class="topSpan">Moderate</span>-->
+              </div>
+              <div class="text-center consoleLambo containerImg">
+                  <img src="assets/imgs/img/consoleLambo/main.png" class="gameThumbs" (click)="consoleLambo()" >
+                  <img src="assets/imgs/img/play.png" class="imgPlay" (click)="consoleLambo()" >
+                    <!--<span class="topSpan">Easy</span>-->
+                </div>
+            <div class="text-center whtLambo containerImg">
+              <img src="assets/imgs/img/whtLambo/main.png" class="gameThumbs"   (click)="whtLambo()" >
+              <img src="assets/imgs/img/play.png" class="imgPlay" (click)="whtLambo()">
+              <!--<span class="topSpan">Moderate</span>-->
+            </div>
+           
+            <div class="text-center raceLambo containerImg">
+              <img src="assets/imgs/img/raceLambo/main.png" class="gameThumbs" (click)="raceLambo()" >
+              <img src="assets/imgs/img/play.png" class="imgPlay" (click)="raceLambo()">
+                <!--<span class="topSpan">Tough</span>-->
+            </div>
+            
+            <div class="text-center tronLambo containerImg">
+              <img src="assets/imgs/img/tronLambo/main.png" class="gameThumbs" (click)="tronLambo()" >
+              <img src="assets/imgs/img/play.png" class="imgPlay" (click)="tronLambo()">
+                <!--<span class="topSpan">Tough</span>-->
+            </div>
+    
+            <div class="text-center tronLambo containerImg">
+              <img src="assets/imgs/img/lvl6/main.png" class="gameThumbs" (click)="lvl6()" >
+              <img src="assets/imgs/img/play.png" class="imgPlay" (click)="lvl6()">
+                <!--<span class="topSpan">Tough</span>-->
+            </div>
+    
+            <div class="text-center tronLambo containerImg">
+              <img src="assets/imgs/img/lvl7/main.png" class="gameThumbs" (click)="lvl7()" >
+              <img src="assets/imgs/img/play.png" class="imgPlay" (click)="lvl7()">
+                <!--<span class="topSpan">Tough</span>-->
+            </div>
+    
+            <div class="text-center tronLambo containerImg">
+              <img src="assets/imgs/img/lvl8/main.png" class="gameThumbs" (click)="lvl8()" >
+              <img src="assets/imgs/img/play.png" class="imgPlay" (click)="lvl8()">
+                <!--<span class="topSpan">Tough</span>-->
+            </div>
+            
+            <button class="button btnStart btnLevels" (click)="sendNotif()">More Levels</button>
+    
+            <!-- <div class="text-center steerLambo">
+              <img src="assets/imgs/img/steerLambo/main.png" class="gameThumbs" (click)="openReward()" > -->
+                <!--<span class="topSpan">Moderate</span>-->
+            <!-- </div> -->
+    
+        </div>
+    </div>
+    
+      </ion-content>
+    <!-- </ion-view> -->
+    
