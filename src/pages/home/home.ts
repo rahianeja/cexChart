@@ -46,7 +46,7 @@ export class HomePage {
   }
   raceLambo = function () {
     
-    var audio = new Audio('img/btn.mp3');
+    var audio = new Audio('assets/imgs/img/btn.mp3');
     audio.play();
     this.navCtrl.push(GameTypePage, {
       level: "raceLambo"
@@ -54,7 +54,7 @@ export class HomePage {
   }
   tronLambo = function () {
     
-    var audio = new Audio('img/btn.mp3');
+    var audio = new Audio('assets/imgs/img/btn.mp3');
     audio.play();
     this.navCtrl.push(GameTypePage, {
       level: "tronLambo"
@@ -62,7 +62,7 @@ export class HomePage {
   }
   consoleLambo = function () {
     
-    var audio = new Audio('img/btn.mp3');
+    var audio = new Audio('assets/imgs/img/btn.mp3');
     audio.play();
     this.navCtrl.push(GameTypePage, {
       level: "consoleLambo"
@@ -70,7 +70,7 @@ export class HomePage {
   }
   steerLambo = function () {
     
-    var audio = new Audio('img/btn.mp3');
+    var audio = new Audio('assets/imgs/img/btn.mp3');
     audio.play();
     this.navCtrl.push(GameTypePage, {
       level: "steerLambo"
@@ -79,7 +79,7 @@ export class HomePage {
 
   lvl6 = function () {
     
-    var audio = new Audio('img/btn.mp3');
+    var audio = new Audio('assets/imgs/img/btn.mp3');
     audio.play();
     this.navCtrl.push(GameTypePage, {
       level: "lvl6"
@@ -88,7 +88,7 @@ export class HomePage {
 
   lvl7 = function () {
     
-    var audio = new Audio('img/btn.mp3');
+    var audio = new Audio('assets/imgs/img/btn.mp3');
     audio.play();
     this.navCtrl.push(GameTypePage, {
       level: "lvl7"
@@ -97,7 +97,7 @@ export class HomePage {
 
   lvl8 = function () {
     
-    var audio = new Audio('img/btn.mp3');
+    var audio = new Audio('assets/imgs/img/btn.mp3');
     audio.play();
     this.navCtrl.push(GameTypePage, {
       level: "lvl8"
