@@ -7,6 +7,7 @@ import { AboutPage } from '../pages/about/about';
 import { ContactPage } from '../pages/contact/contact';
 import { HomePage } from '../pages/home/home';
 import { TabsPage } from '../pages/tabs/tabs';
+import { GameTypePage } from '../pages/game-type/game-type'
 
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
@@ -18,6 +19,7 @@ import { AdMobFree } from '@ionic-native/admob-free';
     MyApp,
     AboutPage,
     ContactPage,
+    GameTypePage,
     HomePage,
     TabsPage
   ],
@@ -30,6 +32,7 @@ import { AdMobFree } from '@ionic-native/admob-free';
     MyApp,
     AboutPage,
     ContactPage,
+    GameTypePage,
     HomePage,
     TabsPage
   ],

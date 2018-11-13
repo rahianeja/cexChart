@@ -1,6 +1,7 @@
 import { Component } from '@angular/core';
 import { NavController } from 'ionic-angular';
 import { AdMobFree, AdMobFreeBannerConfig } from '@ionic-native/admob-free';
+import { GameTypePage } from '../game-type/game-type';
 
 const bannerConfig: AdMobFreeBannerConfig = {
   // add your config here
@@ -29,5 +30,9 @@ export class HomePage {
       // if we set autoShow to false, then we will need to call the show method here
     })
     .catch(e => console.log(e));
+
+    this.navCtrl.push(GameTypePage, {
+      level: "1"
+    })
   }
 }
