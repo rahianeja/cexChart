@@ -1,40 +1,40 @@
-<!-- <ion-view view-title="Puzzle" cache-view="false"> -->
-    <ion-content scroll="false" class="bgColorLinen">
-          <div ng-if="isHidden" id="timer"><span class="timerStyle">{{timer}}</span></div>
-      <div class="row" ng-repeat="image in images; let i=index" ng-if="i % 4 === 0">
-            <div class="col col-25" ng-if="i < images.length" on-drag-left="onDragLeft(i)" on-drag-down="onDragDown(i)"
-            on-drag-up="onDragUp(i)" on-drag-right="onDragRight(i)">
-                <img src="{{images[i].src}}" width="100%" >
-            </div>
-            <div class="col col-25" ng-if="i + 1 < images.length" on-drag-left="onDragLeft(i+1)" on-drag-down="onDragDown(i+1)"
-            on-drag-up="onDragUp(i+1)" on-drag-right="onDragRight(i+1)">
-                <img src="{{images[i + 1].src}}" width="100%" >
-            </div>
-            <div class="col col-25" ng-if="i + 2 < images.length" on-drag-left="onDragLeft(i+2)" on-drag-down="onDragDown(i+2)"
-            on-drag-up="onDragUp(i+2)" on-drag-right="onDragRight(i+2)">
-                <img src="{{images[i + 2].src}}" width="100%" >
-            </div>
-            <div class="col col-25" ng-if="i + 3 < images.length" on-drag-left="onDragLeft(i+3)" on-drag-down="onDragDown(i+3)"
-            on-drag-up="onDragUp(i+3)" on-drag-right="onDragRight(i+3)">
-                <img src="{{images[i + 3].src}}" width="100%" >
-            </div>
+<ion-content scroll="false" class="bgColorLinen">
+  <div *ngIf="isHidden" id="timer">
+    <span class="timerStyle" [innerHTML]="timer"></span>
+  </div>
+  <div *ngFor="let image of images; let i=index" >
+      <div class="row" *ngIf="i % 4 === 0">
+          <div class="col col-25" *ngIf="i < images.length" on-drag-left="onDragLeft(i)" on-drag-down="onDragDown(i)" on-drag-up="onDragUp(i)"
+            on-drag-right="onDragRight(i)">
+            <!-- <span>{{image.src}}</span> -->
+            <img [src]="images[i].src" width="100%">
+          </div>
+          <div class="col col-25" *ngIf="i + 1 < images.length" on-drag-left="onDragLeft(i+1)" on-drag-down="onDragDown(i+1)" on-drag-up="onDragUp(i+1)"
+            on-drag-right="onDragRight(i+1)">
+            <img src="{{images[i + 1].src}}" width="100%">
+          </div>
+          <div class="col col-25" *ngIf="i + 2 < images.length" on-drag-left="onDragLeft(i+2)" on-drag-down="onDragDown(i+2)" on-drag-up="onDragUp(i+2)"
+            on-drag-right="onDragRight(i+2)">
+            <img src="{{images[i + 2].src}}" width="100%">
+          </div>
+          <div class="col col-25" *ngIf="i + 3 < images.length" on-drag-left="onDragLeft(i+3)" on-drag-down="onDragDown(i+3)" on-drag-up="onDragUp(i+3)"
+            on-drag-right="onDragRight(i+3)">
+            <img src="{{images[i + 3].src}}" width="100%">
+          </div>
         </div>
-        <div class="row">
-        <div class="col text-center">
-          <hr>
-          <!-- <div class="ion-information-circled brownText"> -->
-            <!-- <b>*Drag each block towards white box.</b> -->
-          <!-- </div> -->
-          <div class="text-center padding">
-          <Button class=" button btnStart  icon ion-arrow-expand" ng-click="viewImage()"> View Original Image</Button>
-        </div>
-          <div class="text-center padding">
-          <Button ng-hide = "isHidden" class=" button btnStart icon ion-refresh" ng-click="reload()"> Restart</Button>
-          <Button class=" button btnStart icon ion-home" ng-click="goHome()"> Home</Button>
-        </div>
-        </div>
+  </div>
+  <div class="row">
+    <div class="col text-center">
+      <hr>
+      <div class="text-center padding">
+        <Button class=" button btnStart  icon ion-arrow-expand" ng-click="viewImage()"> View Original Image</Button>
       </div>
-      <img width = "100px" height="100px" class = "handCls" src = "img/handup.png">
-    </ion-content>
-  <!-- </ion-view> -->
-  
+      <div class="text-center padding">
+        <Button ng-hide="isHidden" class=" button btnStart icon ion-refresh" ng-click="reload()"> Restart</Button>
+        <Button class=" button btnStart icon ion-home" ng-click="goHome()"> Home</Button>
+      </div>
+    </div>
+  </div>
+  <img width="100px" height="100px" class="handCls" src="img/handup.png">
+</ion-content>
+

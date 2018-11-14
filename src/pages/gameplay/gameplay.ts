@@ -12,14 +12,42 @@ export class Gameplay {
 
   constructor(public navCtrl: NavController, public navParam: NavParams, public alertCtrl: AlertController) {
 
+    this.images = [];
+    var shuffle = function (o) {
+      for (var j, x, i = o.length; i; j = Number(Math.random() * i), x = o[--i], o[i] = o[j], o[j] = x);
+      //var temp = o[15];
+      //o[15]=o[14];
+      //o[14] = temp;
+      return o;
+    }
+
+    var shuffleArray = function(array) {
+      var m = array.length, t, i;
+    
+      // While there remain elements to shuffle
+      while (m) {
+        // Pick a remaining element…
+        i = Math.floor(Math.random() * m--);
+    
+        // And swap it with the current element.
+        t = array[m];
+        array[m] = array[i];
+        array[i] = t;
+      }
+    
+      return array;
+    }
+
+
     this.loadImages = function () {
       for (var i = 0; i < 16; i++) {
-        this.images.push({ id: i, src: "assets/imgs/img/" + puzzleFolder + "/text" + i + ".png" });
+        this.images.push({ id: i, src: "assets/imgs/img/" + this.navParam.data.puzzleItem + "/text" + i + ".png" });
       }
-      this.images = shuffle(this.images);
+      this.images = shuffleArray(this.images);
     }
-    this.loadImages();
-    
+    this.loadImages(); 
+    console.log("what images contain:"+this.images);
+
   }
   timer: any;
   isHidden: any;
@@ -106,15 +134,7 @@ export class Gameplay {
       }, 1000);
     }
 
-    var puzzleFolder = this.puzzleItem;
-    this.images = [];
-    var shuffle = function (o) {
-      for (var j, x, i = o.length; i; j = Math.random() * i, x = o[--i], o[i] = o[j], o[j] = x);
-      //var temp = o[15];
-      //o[15]=o[14];
-      //o[14] = temp;
-      return o;
-    }
+  
     this.checkPuzzleCracked = function () {
       for (var i = 0; i < this.images.length - 1; i++) {
         if (this.images[i].id >= this.images[i + 1].id) {
@@ -392,10 +412,10 @@ export class Gameplay {
       this.go('tab.account');
     }
 
-    function handHandler() {
-      var handLeftPos = $("img[ng-src$='assets/imgs/img/img/" + puzzleFolder + "/text15.png']").offset().left;
+    function handHandler(_this) {
+      var handLeftPos = $("img[ng-src$='assets/imgs/img/" + _this.puzzleItem + "/text15.png']").offset().left;
 
-      var handTopPos = $("img[ng-src$='assets/imgs/img/img/" + puzzleFolder + "/text15.png']").offset().top;
+      var handTopPos = $("img[ng-src$='assets/imgs/img/" + _this.puzzleItem + "/text15.png']").offset().top;
 
       var posFlag = "left";
 
@@ -432,9 +452,10 @@ export class Gameplay {
       // transform: translate3d(20px, 20px, 0px);
     }
     $(".handCls").css({ position: "absolute", left: 0, top: 0, visibility: "hidden" });
+    var _this=this;
     setTimeout(function () {
 
-      handHandler()
+      // handHandler(_this)
 
     }, 800);
   }
