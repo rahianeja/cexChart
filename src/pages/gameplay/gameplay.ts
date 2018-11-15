@@ -195,7 +195,7 @@ export class Gameplay {
           setTimeout(function (_this) {
             $('img[src$="' + _this.images[index].src + '"]').removeAttr('class');
             $('img[src$="' + _this.images[index - 1].src + '"]').removeAttr('class');
-          }, 900, this);
+          }, 600, this);
 
           if (this.checkPuzzleCracked()) {
             showAlert();
@@ -233,7 +233,7 @@ export class Gameplay {
           setTimeout(function (_this) {
             $('img[src$="' + _this.images[index].src + '"]').removeAttr('class');
             $('img[src$="' + _this.images[index + 1].src + '"]').removeAttr('class');
-          }, 900, this);
+          }, 600, this);
 
           if (this.checkPuzzleCracked()) {
             showAlert();
@@ -269,7 +269,7 @@ export class Gameplay {
           setTimeout(function (_this) {
             $('img[src$="' + _this.images[index].src + '"]').removeAttr('class');
             $('img[src$="' + _this.images[index - 4].src + '"]').removeAttr('class');
-          }, 900, this);
+          }, 600, this);
 
 
           if (this.checkPuzzleCracked()) {
@@ -304,7 +304,7 @@ export class Gameplay {
           setTimeout(function (_this) {
             $('img[src$="' + _this.images[index].src + '"]').removeAttr('class');
             $('img[src$="' + _this.images[index + 4].src + '"]').removeAttr('class');
-          }, 3000, this);
+          }, 600, this);
 
           if (this.checkPuzzleCracked()) {
             showAlert();

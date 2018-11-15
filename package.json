@@ -26,6 +26,7 @@
     "@ionic-native/status-bar": "~4.15.0",
     "@ionic/storage": "2.2.0",
     "@types/jquery": "^3.3.22",
+    "animate.css": "^3.7.0",
     "cordova-admob-sdk": "0.20.3",
     "cordova-android": "7.1.2",
     "cordova-plugin-admob-free": "0.22.0",
