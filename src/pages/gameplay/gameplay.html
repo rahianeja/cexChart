@@ -3,7 +3,7 @@
     <span class="timerStyle" [innerHTML]="timer"></span>
   </div>
   <div *ngFor="let image of images; let i=index">
-    <div class="row rowHeightFix" *ngIf="i % 4 === 0">
+    <div class="row rowHeightFix topRow" *ngIf="i % 4 === 0">
       <div class="col col-25 colHeightFix" *ngIf="i < images.length" (swipeleft)="onDragLeft(i)" (swipedown)="onDragDown(i)" (swipeup)="onDragUp(i)"
         (swiperight)="onDragRight(i)">
         <img [src]="images[i].src" width="100%">

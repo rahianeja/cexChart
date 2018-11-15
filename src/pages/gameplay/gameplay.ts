@@ -11,30 +11,31 @@ import * as $ from "jquery";
 
 export class Gameplay {
 
-  swipe(event){
-    if(event.direction === 1){
+  swipe(event) {
+    if (event.direction === 1) {
       console.log("ho gya, take break");
     }
-    }
+  }
 
   constructor(public navCtrl: NavController, public navParam: NavParams, public alertCtrl: AlertController) {
 
+    this.pageParams = this.navParam.data;
     this.images = [];
 
-    var shuffleArray = function(array) {
+    var shuffleArray = function (array) {
       var m = array.length, t, i;
-    
+
       // While there remain elements to shuffle
       while (m) {
         // Pick a remaining element…
         i = Math.floor(Math.random() * m--);
-    
+
         // And swap it with the current element.
         t = array[m];
         array[m] = array[i];
         array[i] = t;
       }
-    
+
       return array;
     }
 
@@ -45,8 +46,8 @@ export class Gameplay {
       }
       this.images = shuffleArray(this.images);
     }
-    this.loadImages(); 
-    console.log("what images contain:"+this.images);
+    this.loadImages();
+    console.log("what images contain:" + this.images);
 
   }
   timer: any;
@@ -64,8 +65,50 @@ export class Gameplay {
   onDragRight: any;
   onDragUp: any;
   onDragDown: any;
+  pageParams: any;
+  myInterval: any;
   // swipe: any;
 
+  ionViewDidLoad() {
+;
+    // $ionicTabsDelegate.showBar(false);
+
+    this.timer = "05:00";
+    this.isHidden = this.pageParams.isTimeBased;
+    // $scope.$digest();
+    setTimeout(function (_this) {
+      if (_this.isHidden) {
+        $('div.topRow:first').addClass("leaveMarginTop")
+        var fiveMinutes = 60 * 5,
+          display = document.querySelector('.timerStyle');
+        startTimer(fiveMinutes, display, _this);
+        _this.timer = "05:00";
+      }
+    }, 300, this);
+
+
+
+    function startTimer(duration, display, _this) {
+      var timer: any = duration, minutes, seconds;
+      _this.myInterval = setInterval(function () {
+        minutes = Math.floor(timer / 60);
+        seconds = Number(timer % 60);
+
+        minutes = minutes < 10 ? "0" + minutes : minutes;
+        seconds = seconds < 10 ? "0" + seconds : seconds;
+
+        display.textContent = minutes + ":" + seconds;
+
+        if (--timer < 0) {
+          alert("Game over");
+          timer = null;
+          _this.navCtrl.pop();
+          clearInterval(_this.myInterval);
+
+        }
+      }, 1000);
+    }
+  }
 
   ngOnInit() {
     // if(Chats.adReady){
@@ -94,48 +137,10 @@ export class Gameplay {
     //
     //   }
 
-    this.puzzleItem = this.navParam.data.puzzleItem;
+    this.puzzleItem = this.pageParams.puzzleItem;
     // this.params.isTimeBased = this.navParam.data.isTimeBased
     // this.params.isTimeBased = false;
-    var myInterval = null;
-    // $ionicTabsDelegate.showBar(false);
 
-    this.timer = "05:00";
-    this.isHidden = this.navParam.data.isTimeBased;
-    // $scope.$digest();
-    setTimeout(function () {
-      if (this.isHidden) {
-        var fiveMinutes = 60 * 5,
-          display = document.querySelector('.timerStyle');
-        startTimer(fiveMinutes, display);
-        this.timer = "05:00";
-      }
-    }, 300);
-
-
-
-    function startTimer(duration, display) {
-      var timer: any = duration, minutes, seconds;
-      myInterval = setInterval(function () {
-        minutes = timer / 60;
-        seconds = timer % 60;
-
-        minutes = minutes < 10 ? "0" + minutes : minutes;
-        seconds = seconds < 10 ? "0" + seconds : seconds;
-
-        display.textContent = minutes + ":" + seconds;
-
-        if (--timer < 0) {
-          alert("Game over");
-          timer = null;
-          this.navCtrl.pop();
-          clearInterval(myInterval);
-
-        }
-      }, 1000);
-    }
-
-  
     this.checkPuzzleCracked = function () {
       for (var i = 0; i < this.images.length - 1; i++) {
         if (this.images[i].id >= this.images[i + 1].id) {
@@ -172,37 +177,37 @@ export class Gameplay {
 
 
     this.onDragLeft = function (index) {
-      console.log("dragged Left"+index);
+      console.log("dragged Left" + index);
       var flag: any;
       // $('img[src$="' + this.images[index].src + '"]').on('touchend', function () {
       //   flag = 0;
       // })
 
       // if (flag == 0) {
-        // if($scope.images[index-1].src == "img/"+puzzleFolder+"/text"+15+".png"){
+      // if($scope.images[index-1].src == "img/"+puzzleFolder+"/text"+15+".png"){
 
 
-          var toSrc = this.images[index - 1].src;
-          var toId = this.images[index - 1].id;
-          this.images[index - 1].src = this.images[index].src;
-          this.images[index - 1].id = this.images[index].id;
-          this.images[index].src = toSrc;
-          this.images[index].id = toId;
+      var toSrc = this.images[index - 1].src;
+      var toId = this.images[index - 1].id;
+      this.images[index - 1].src = this.images[index].src;
+      this.images[index - 1].id = this.images[index].id;
+      this.images[index].src = toSrc;
+      this.images[index].id = toId;
 
-          $('img[src$="' + this.images[index].src + '"]').addClass('animated slideInRight');
-          $('img[src$="' + this.images[index - 1].src + '"]').addClass('animated slideInLeft');
+      $('img[src$="' + this.images[index].src + '"]').addClass('animated slideInRight');
+      $('img[src$="' + this.images[index - 1].src + '"]').addClass('animated slideInLeft');
 
-          setTimeout(function (_this) {
-            $('img[src$="' + _this.images[index].src + '"]').removeAttr('class');
-            $('img[src$="' + _this.images[index - 1].src + '"]').removeAttr('class');
-          }, 600, this);
+      setTimeout(function (_this) {
+        $('img[src$="' + _this.images[index].src + '"]').removeAttr('class');
+        $('img[src$="' + _this.images[index - 1].src + '"]').removeAttr('class');
+      }, 600, this);
 
-          if (this.checkPuzzleCracked()) {
-            showAlert();
-          }
-          var audio = new Audio('assets/imgs/img/swipe.mp3');
-          audio.play();
-        
+      if (this.checkPuzzleCracked()) {
+        showAlert();
+      }
+      var audio = new Audio('assets/imgs/img/swipe.mp3');
+      audio.play();
+
       // }
       // flag += 1;
 
@@ -219,30 +224,30 @@ export class Gameplay {
       // })
 
       // if (flag == 0) {
-        // if($scope.images[index+1].src == "img/"+puzzleFolder+"/text"+15+".png"){
+      // if($scope.images[index+1].src == "img/"+puzzleFolder+"/text"+15+".png"){
 
-          var toSrc = this.images[index + 1].src;
-          var toId = this.images[index + 1].id;
-          this.images[index + 1].src = this.images[index].src;
-          this.images[index + 1].id = this.images[index].id;
-          this.images[index].src = toSrc;
-          this.images[index].id = toId;
+      var toSrc = this.images[index + 1].src;
+      var toId = this.images[index + 1].id;
+      this.images[index + 1].src = this.images[index].src;
+      this.images[index + 1].id = this.images[index].id;
+      this.images[index].src = toSrc;
+      this.images[index].id = toId;
 
-          $('img[src$="' + this.images[index].src + '"]').addClass('animated slideInLeft');
-          $('img[src$="' + this.images[index + 1].src + '"]').addClass('animated slideInRight');
-          setTimeout(function (_this) {
-            $('img[src$="' + _this.images[index].src + '"]').removeAttr('class');
-            $('img[src$="' + _this.images[index + 1].src + '"]').removeAttr('class');
-          }, 600, this);
+      $('img[src$="' + this.images[index].src + '"]').addClass('animated slideInLeft');
+      $('img[src$="' + this.images[index + 1].src + '"]').addClass('animated slideInRight');
+      setTimeout(function (_this) {
+        $('img[src$="' + _this.images[index].src + '"]').removeAttr('class');
+        $('img[src$="' + _this.images[index + 1].src + '"]').removeAttr('class');
+      }, 600, this);
 
-          if (this.checkPuzzleCracked()) {
-            showAlert();
-          }
-          var audio = new Audio('assets/imgs/img/swipe.mp3');
-          audio.play();
+      if (this.checkPuzzleCracked()) {
+        showAlert();
+      }
+      var audio = new Audio('assets/imgs/img/swipe.mp3');
+      audio.play();
 
-      
-        
+
+
       // }
       // flag += 1;
 
@@ -255,29 +260,29 @@ export class Gameplay {
       // })
 
       // if (flag == 0) {
-        // if(this.images[index-4].src == "img/"+puzzleFolder+"/text"+15+".png"){
+      // if(this.images[index-4].src == "img/"+puzzleFolder+"/text"+15+".png"){
 
-          var toSrc = this.images[index - 4].src;
-          var toId = this.images[index - 4].id;
-          this.images[index - 4].src = this.images[index].src;
-          this.images[index - 4].id = this.images[index].id;
-          this.images[index].src = toSrc;
-          this.images[index].id = toId;
+      var toSrc = this.images[index - 4].src;
+      var toId = this.images[index - 4].id;
+      this.images[index - 4].src = this.images[index].src;
+      this.images[index - 4].id = this.images[index].id;
+      this.images[index].src = toSrc;
+      this.images[index].id = toId;
 
-          $('img[src$="' + this.images[index].src + '"]').addClass('animated slideInUp');
-          $('img[src$="' + this.images[index - 4].src + '"]').addClass('animated slideInDown');
-          setTimeout(function (_this) {
-            $('img[src$="' + _this.images[index].src + '"]').removeAttr('class');
-            $('img[src$="' + _this.images[index - 4].src + '"]').removeAttr('class');
-          }, 600, this);
+      $('img[src$="' + this.images[index].src + '"]').addClass('animated slideInUp');
+      $('img[src$="' + this.images[index - 4].src + '"]').addClass('animated slideInDown');
+      setTimeout(function (_this) {
+        $('img[src$="' + _this.images[index].src + '"]').removeAttr('class');
+        $('img[src$="' + _this.images[index - 4].src + '"]').removeAttr('class');
+      }, 600, this);
 
 
-          if (this.checkPuzzleCracked()) {
-            showAlert();
-          }
-          var audio = new Audio('assets/imgs/img/swipe.mp3');
-          audio.play();
-       
+      if (this.checkPuzzleCracked()) {
+        showAlert();
+      }
+      var audio = new Audio('assets/imgs/img/swipe.mp3');
+      audio.play();
+
       // }
       // flag += 1;
 
@@ -290,28 +295,28 @@ export class Gameplay {
       // })
 
       // if (flag == 0) {
-        // if(this.images[index+4].src == "img/"+puzzleFolder+"/text"+15+".png"){
-     
-          var toSrc = this.images[index + 4].src;
-          var toId = this.images[index + 4].id;
-          this.images[index + 4].src = this.images[index].src;
-          this.images[index + 4].id = this.images[index].id;
-          this.images[index].src = toSrc;
-          this.images[index].id = toId;
+      // if(this.images[index+4].src == "img/"+puzzleFolder+"/text"+15+".png"){
 
-          $('img[src$="' + this.images[index].src + '"]').addClass('animated slideInDown');
-          $('img[src$="' + this.images[index + 4].src + '"]').addClass('animated slideInUp');
-          setTimeout(function (_this) {
-            $('img[src$="' + _this.images[index].src + '"]').removeAttr('class');
-            $('img[src$="' + _this.images[index + 4].src + '"]').removeAttr('class');
-          }, 600, this);
+      var toSrc = this.images[index + 4].src;
+      var toId = this.images[index + 4].id;
+      this.images[index + 4].src = this.images[index].src;
+      this.images[index + 4].id = this.images[index].id;
+      this.images[index].src = toSrc;
+      this.images[index].id = toId;
 
-          if (this.checkPuzzleCracked()) {
-            showAlert();
-          }
-          var audio = new Audio('assets/imgs/img/swipe.mp3');
-          audio.play();
-     
+      $('img[src$="' + this.images[index].src + '"]').addClass('animated slideInDown');
+      $('img[src$="' + this.images[index + 4].src + '"]').addClass('animated slideInUp');
+      setTimeout(function (_this) {
+        $('img[src$="' + _this.images[index].src + '"]').removeAttr('class');
+        $('img[src$="' + _this.images[index + 4].src + '"]').removeAttr('class');
+      }, 600, this);
+
+      if (this.checkPuzzleCracked()) {
+        showAlert();
+      }
+      var audio = new Audio('assets/imgs/img/swipe.mp3');
+      audio.play();
+
       // }
       // flag += 1;
 
@@ -320,13 +325,13 @@ export class Gameplay {
 
 
     this.reload = function () {
-      clearInterval(myInterval);
+      clearInterval(this.myInterval);
       var audio = new Audio('assets/imgs/img/btn.mp3');
       audio.play();
       var puzzle = this.navParam.data.puzzleItem;
-      var isTimeBAsed = this.navParam.data.isTimeBAsed;
-      this.navCtrl.pop(); 
-      this.navCtrl.push(Gameplay,{
+      var isTimeBAsed = this.navParam.data.isTimeBased;
+      this.navCtrl.pop();
+      this.navCtrl.push(Gameplay, {
         puzzleItem: puzzle,
         isTimeBased: isTimeBAsed
       });
@@ -334,12 +339,12 @@ export class Gameplay {
     this.goHome = function () {
       var audio = new Audio('assets/imgs/img/btn.mp3');
       audio.play();
-      clearInterval(myInterval);
-      this.navCtrl.remove(2,1); 
+      clearInterval(this.myInterval);
+      this.navCtrl.remove(2, 1);
       this.navCtrl.pop();
     }
     this.viewImage = function () {
-      clearInterval(myInterval);
+      clearInterval(this.myInterval);
       var audio = new Audio('assets/imgs/img/btn.mp3');
       audio.play();
       this.navCtrl.pop();
@@ -378,9 +383,9 @@ export class Gameplay {
       }
 
       if (posFlag === "right") {
-        var id = setInterval( () => {
+        var id = setInterval(() => {
           frame(true)
-        },4);
+        }, 4);
       } else {
         var id = setInterval(() => {
           frame(false)
