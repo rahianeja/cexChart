@@ -5,19 +5,48 @@
         <div class="col">
             <div class="text-center steerLambo containerImg">
                 <img src="assets/imgs/img/steerLambo/main.png" class="gameThumbs" (click)="steerLambo()" >
-                <img src="assets/imgs/img/play.png" class="imgPlay"  (click)="steerLambo()">
+                <img src="assets/imgs/img/play.png" class="imgPlay pulseAnim"  (click)="steerLambo()">
+                <img src="assets/imgs/img/blackFridayUnlocked.png" class="festiveLogo" >
                   <!--<span class="topSpan">Moderate</span>-->
               </div>
+
+              <div class="text-center whtLambo containerImg">
+                  <img src="assets/imgs/img/whtLambo/main.png" class="gameThumbs"   (click)="whtLambo()" >
+                  <img src="assets/imgs/img/play.png" class="imgPlay pulseAnim" (click)="whtLambo()">
+                  <!--<span class="topSpan">Moderate</span>-->
+                </div>
+
+              <div class="text-center tronLambo containerImg">
+                  <img src="assets/imgs/img/lvl7/main.png" class="gameThumbs" (click)="lvl7_bonus()" >
+                  
+                  <img src="assets/imgs/img/play.png" class="imgPlay pulseAnim" (click)="lvl7_bonus()">
+                  <img src="assets/imgs/img/grad.png" class="imgGrad" [hidden]="enabledBonusLevel1" >
+                  <img src="assets/imgs/img/lock.png" class="imgLock" [hidden]="enabledBonusLevel1" >
+                  <img src="assets/imgs/img/blackFriday.png" class="festiveLogo" >
+                  <img src="assets/imgs/img/watch.png" class="vidBtn pulseAnim" [hidden]="enabledBonusLevel1" (click)="lvl7_bonus()">
+
+                  
+                    <!--<span class="topSpan">Tough</span>-->
+                </div>
+        
+                <div class="text-center tronLambo containerImg">
+                  <img src="assets/imgs/img/lvl8/main.png" class="gameThumbs" (click)="lvl8_bonus()" >
+                  
+                  <img src="assets/imgs/img/play.png" class="imgPlay pulseAnim" (click)="lvl8_bonus()">
+                  <img src="assets/imgs/img/grad.png" class="imgGrad" [hidden]="enabledBonusLevel2" >
+                  <img src="assets/imgs/img/lock.png" class="imgLock" [hidden]="enabledBonusLevel2" >
+                  <img src="assets/imgs/img/blackFriday.png" class="festiveLogo"  >
+                  <img src="assets/imgs/img/watch.png" class="vidBtn pulseAnim" [hidden]="enabledBonusLevel2" (click)="lvl7_bonus()">
+
+                    <!--<span class="topSpan">Tough</span>-->
+                </div>
+
               <div class="text-center consoleLambo containerImg">
                   <img src="assets/imgs/img/consoleLambo/main.png" class="gameThumbs" (click)="consoleLambo()" >
                   <img src="assets/imgs/img/play.png" class="imgPlay" (click)="consoleLambo()" >
                     <!--<span class="topSpan">Easy</span>-->
                 </div>
-            <div class="text-center whtLambo containerImg">
-              <img src="assets/imgs/img/whtLambo/main.png" class="gameThumbs"   (click)="whtLambo()" >
-              <img src="assets/imgs/img/play.png" class="imgPlay" (click)="whtLambo()">
-              <!--<span class="topSpan">Moderate</span>-->
-            </div>
+            
            
             <div class="text-center raceLambo containerImg">
               <img src="assets/imgs/img/raceLambo/main.png" class="gameThumbs" (click)="raceLambo()" >
@@ -37,17 +66,7 @@
                 <!--<span class="topSpan">Tough</span>-->
             </div>
     
-            <div class="text-center tronLambo containerImg">
-              <img src="assets/imgs/img/lvl7/main.png" class="gameThumbs" (click)="lvl7()" >
-              <img src="assets/imgs/img/play.png" class="imgPlay" (click)="lvl7()">
-                <!--<span class="topSpan">Tough</span>-->
-            </div>
-    
-            <div class="text-center tronLambo containerImg">
-              <img src="assets/imgs/img/lvl8/main.png" class="gameThumbs" (click)="lvl8()" >
-              <img src="assets/imgs/img/play.png" class="imgPlay" (click)="lvl8()">
-                <!--<span class="topSpan">Tough</span>-->
-            </div>
+           
             
             <button class="button btnStart btnLevels" (click)="sendNotif()">More Levels</button>
     

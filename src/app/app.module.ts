@@ -16,6 +16,7 @@ import { GameTypePage } from '../pages/game-type/game-type'
 import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
 import { AdMobFree } from '@ionic-native/admob-free';
+import { CommonProvider } from '../providers/common/common';
 
 
 // create a class that overrides hammer default config
@@ -51,6 +52,7 @@ export class MyHammerConfig extends HammerGestureConfig  {
     StatusBar,
     AdMobFree,
     SplashScreen,
+    CommonProvider,
     {provide: ErrorHandler, useClass: IonicErrorHandler},
     {provide: HAMMER_GESTURE_CONFIG, useClass: MyHammerConfig}
   ]

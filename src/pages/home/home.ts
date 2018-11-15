@@ -1,13 +1,14 @@
 import { Component } from '@angular/core';
 import { NavController } from 'ionic-angular';
-import { AdMobFree, AdMobFreeBannerConfig } from '@ionic-native/admob-free';
+import { AdMobFree, AdMobFreeRewardVideoConfig } from '@ionic-native/admob-free';
 import { GameTypePage } from '../game-type/game-type';
+import { CommonProvider } from '../../providers/common/common';
 
-const bannerConfig: AdMobFreeBannerConfig = {
+const rewardedVideoConfig: AdMobFreeRewardVideoConfig = {
   // add your config here
   // for the sake of this example we will just use the test config
   isTesting: true,
-  autoShow: true
+  autoShow: false
  };
 
 
@@ -19,21 +20,40 @@ export class HomePage {
 
   constructor(public navCtrl: NavController, private admobFree: AdMobFree) {
 
+
+  }
+
+  enabledBonusLevel1 = false;
+  enabledBonusLevel2 = false;
+
+  lvl7_bonus = function() {
+    if(this.enabledBonusLevel1){
+      this.lvl7();
+    } else {
+      this.admobFree.rewardVideo.isReady().then(()=>{
+        this.admobFree.rewardVideo.show();
+        this.enabledBonusLevel1 = true;
+      });
+    }
+  }
+
+  lvl8_bonus = function() {
+    if(this.enabledBonusLevel2){
+      this.lvl8();
+    } else {
+      this.admobFree.rewardVideo.isReady().then(()=>{
+        this.admobFree.rewardVideo.show();
+        this.enabledBonusLevel2 = true;
+      });
+    }
   }
 
   ngOnInit(): any{
     
-    this.admobFree.banner.config(bannerConfig);
-    this.admobFree.banner.prepare()
-    .then(() => {
-      // banner Ad is ready
-      // if we set autoShow to false, then we will need to call the show method here
-    })
-    .catch(e => console.log(e));
-
-    // this.navCtrl.push(GameTypePage, {
-    //   level: "1"
-    // })
+    this.admobFree.rewardVideo.config(rewardedVideoConfig);
+    this.admobFree.rewardVideo.prepare().then(()=>{
+      
+    }).catch(e => console.log(e));
   }
 
   whtLambo = function () {

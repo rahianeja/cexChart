@@ -2,6 +2,22 @@ import { Component } from '@angular/core';
 import { NavController, NavParams } from 'ionic-angular';
 import { AlertController } from 'ionic-angular';
 import * as $ from "jquery";
+import { AdMobFree, AdMobFreeBannerConfig, AdMobFreeInterstitialConfig } from '@ionic-native/admob-free';
+import { CommonProvider } from '../../providers/common/common';
+
+const bannerConfig: AdMobFreeBannerConfig = {
+  // add your config here
+  // for the sake of this example we will just use the test config
+  isTesting: true,
+  autoShow: true
+ };
+
+ const interConfig: AdMobFreeInterstitialConfig = {
+  // add your config here
+  // for the sake of this example we will just use the test config
+  isTesting: true,
+  autoShow: true
+ };
 
 
 @Component({
@@ -17,7 +33,7 @@ export class Gameplay {
     }
   }
 
-  constructor(public navCtrl: NavController, public navParam: NavParams, public alertCtrl: AlertController) {
+  constructor(public navCtrl: NavController, public navParam: NavParams, public isOpenedOnce: CommonProvider ,public alertCtrl: AlertController, private admobFree: AdMobFree) {
 
     this.pageParams = this.navParam.data;
     this.images = [];
@@ -70,7 +86,6 @@ export class Gameplay {
   // swipe: any;
 
   ionViewDidLoad() {
-;
     // $ionicTabsDelegate.showBar(false);
 
     this.timer = "05:00";
@@ -111,6 +126,33 @@ export class Gameplay {
   }
 
   ngOnInit() {
+
+    this.admobFree.banner.config(bannerConfig);
+    this.admobFree.banner.prepare()
+    .then(() => {
+      // banner Ad is ready
+      // if we set autoShow to false, then we will need to call the show method here
+    })
+    .catch(e => console.log(e));
+
+  let _this=this;
+    this.admobFree.interstitial.config(interConfig);
+    this.admobFree.interstitial.prepare()
+    .then(() => {
+      if(_this.isOpenedOnce.openedOnce) { _this.admobFree.interstitial.show();}
+      else { _this.isOpenedOnce.openedOnce = true; }
+      // Not showing on 1st load.
+
+      //  Ad is ready
+      // if we set autoShow to false, then we will need to call the show method here
+    })
+    .catch(e => console.log(e));
+
+    // this.navCtrl.push(GameTypePage, {
+    //   level: "1"
+    // })
+
+
     // if(Chats.adReady){
     //   if(window.AdMob) AdMob.showInterstitial();
     // }
