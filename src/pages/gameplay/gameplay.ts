@@ -191,7 +191,7 @@ export class Gameplay {
 
           $('img[src$="' + this.images[index].src + '"]').addClass('animated slideInRight');
           $('img[src$="' + this.images[index - 1].src + '"]').addClass('animated slideInLeft');
-          _this=this
+
           setTimeout(function (_this) {
             $('img[src$="' + _this.images[index].src + '"]').removeAttr('class');
             $('img[src$="' + _this.images[index - 1].src + '"]').removeAttr('class');
@@ -321,27 +321,34 @@ export class Gameplay {
 
     this.reload = function () {
       clearInterval(myInterval);
-      var audio = new Audio('img/btn.mp3');
+      var audio = new Audio('assets/imgs/img/btn.mp3');
       audio.play();
-      this.go(this.current, {}, { reload: true });
+      var puzzle = this.navParam.data.puzzleItem;
+      var isTimeBAsed = this.navParam.data.isTimeBAsed;
+      this.navCtrl.pop(); 
+      this.navCtrl.push(Gameplay,{
+        puzzleItem: puzzle,
+        isTimeBased: isTimeBAsed
+      });
     }
     this.goHome = function () {
-      var audio = new Audio('img/btn.mp3');
+      var audio = new Audio('assets/imgs/img/btn.mp3');
       audio.play();
       clearInterval(myInterval);
-      this.go('tab.dash');
+      this.navCtrl.remove(2,1); 
+      this.navCtrl.pop();
     }
     this.viewImage = function () {
       clearInterval(myInterval);
-      var audio = new Audio('img/btn.mp3');
+      var audio = new Audio('assets/imgs/img/btn.mp3');
       audio.play();
-      this.go('tab.account');
+      this.navCtrl.pop();
     }
 
     function handHandler(_this) {
-      var handLeftPos = $("img[ng-src$='assets/imgs/img/" + _this.puzzleItem + "/text15.png']").offset().left;
+      var handLeftPos = $("img[src$='assets/imgs/img/" + _this.puzzleItem + "/text15.png']").offset().left;
 
-      var handTopPos = $("img[ng-src$='assets/imgs/img/" + _this.puzzleItem + "/text15.png']").offset().top;
+      var handTopPos = $("img[src$='assets/imgs/img/" + _this.puzzleItem + "/text15.png']").offset().top;
 
       var posFlag = "left";
 
@@ -371,19 +378,23 @@ export class Gameplay {
       }
 
       if (posFlag === "right") {
-        var id = setInterval(frame(true), 4);
+        var id = setInterval( () => {
+          frame(true)
+        },4);
       } else {
-        var id = setInterval(frame(false), 4);
+        var id = setInterval(() => {
+          frame(false)
+        }, 4);
       }
       // transform: translate3d(20px, 20px, 0px);
     }
     $(".handCls").css({ position: "absolute", left: 0, top: 0, visibility: "hidden" });
-    var _this=this;
-    setTimeout(function () {
 
-      // handHandler(_this)
+    setTimeout(function (_this) {
 
-    }, 800);
+      handHandler(_this)
+
+    }, 800, this);
   }
 
 

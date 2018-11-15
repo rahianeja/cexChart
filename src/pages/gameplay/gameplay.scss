@@ -1,3 +1,15 @@
 page-contact {
 
 }
+
+.rowHeightFix{
+    display: flex;
+    flex-wrap: wrap;
+}
+.colHeightFix{
+    display: flex;
+    flex-direction: column;
+}
+.text-center {
+    text-align: center;
+}
