@@ -3,6 +3,11 @@ import { BrowserModule } from '@angular/platform-browser';
 import { IonicApp, IonicModule, IonicErrorHandler } from 'ionic-angular';
 import { MyApp } from './app.component';
 
+import { HammerGestureConfig, HAMMER_GESTURE_CONFIG } from '@angular/platform-browser';
+import * as Hammer from 'hammerjs';
+
+import { IonicSwipeAllModule } from 'ionic-swipe-all';
+
 import { Gameplay } from '../pages/gameplay/gameplay';
 import { HomePage } from '../pages/home/home';
 import { TabsPage } from '../pages/tabs/tabs';
@@ -12,6 +17,14 @@ import { StatusBar } from '@ionic-native/status-bar';
 import { SplashScreen } from '@ionic-native/splash-screen';
 import { AdMobFree } from '@ionic-native/admob-free';
 
+
+// create a class that overrides hammer default config
+
+export class MyHammerConfig extends HammerGestureConfig  {
+  overrides = <any>{
+    'swipe': { direction: Hammer.DIRECTION_ALL } // override default settings
+  }
+}
 
 @NgModule({
   declarations: [
@@ -23,6 +36,7 @@ import { AdMobFree } from '@ionic-native/admob-free';
   ],
   imports: [
     BrowserModule,
+    IonicSwipeAllModule,
     IonicModule.forRoot(MyApp)
   ],
   bootstrap: [IonicApp],
@@ -37,7 +51,8 @@ import { AdMobFree } from '@ionic-native/admob-free';
     StatusBar,
     AdMobFree,
     SplashScreen,
-    {provide: ErrorHandler, useClass: IonicErrorHandler}
+    {provide: ErrorHandler, useClass: IonicErrorHandler},
+    {provide: HAMMER_GESTURE_CONFIG, useClass: MyHammerConfig}
   ]
 })
 export class AppModule {}

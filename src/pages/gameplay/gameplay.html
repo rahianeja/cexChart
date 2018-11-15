@@ -4,21 +4,20 @@
   </div>
   <div *ngFor="let image of images; let i=index" >
       <div class="row" *ngIf="i % 4 === 0">
-          <div class="col col-25" *ngIf="i < images.length" on-drag-left="onDragLeft(i)" on-drag-down="onDragDown(i)" on-drag-up="onDragUp(i)"
-            on-drag-right="onDragRight(i)">
-            <!-- <span>{{image.src}}</span> -->
+          <div class="col col-25" *ngIf="i < images.length" (swipeleft)="onDragLeft(i)" (swipedown)="onDragDown(i)" (swipeup)="onDragUp(i)"
+            (swiperight)="onDragRight(i)">
             <img [src]="images[i].src" width="100%">
           </div>
-          <div class="col col-25" *ngIf="i + 1 < images.length" on-drag-left="onDragLeft(i+1)" on-drag-down="onDragDown(i+1)" on-drag-up="onDragUp(i+1)"
-            on-drag-right="onDragRight(i+1)">
+          <div class="col col-25" *ngIf="i + 1 < images.length" (swipeleft)="onDragLeft(i+1)" (swipedown)="onDragDown(i+1)" (swipeup)="onDragUp(i+1)"
+          (swiperight)="onDragRight(i+1)">
             <img src="{{images[i + 1].src}}" width="100%">
           </div>
-          <div class="col col-25" *ngIf="i + 2 < images.length" on-drag-left="onDragLeft(i+2)" on-drag-down="onDragDown(i+2)" on-drag-up="onDragUp(i+2)"
-            on-drag-right="onDragRight(i+2)">
+          <div class="col col-25" *ngIf="i + 2 < images.length" (swipeleft)="onDragLeft(i+2)" (swipedown)="onDragDown(i+2)" (swipeup)="onDragUp(i+2)"
+            (swiperight)="onDragRight(i+2)">
             <img src="{{images[i + 2].src}}" width="100%">
           </div>
-          <div class="col col-25" *ngIf="i + 3 < images.length" on-drag-left="onDragLeft(i+3)" on-drag-down="onDragDown(i+3)" on-drag-up="onDragUp(i+3)"
-            on-drag-right="onDragRight(i+3)">
+          <div class="col col-25" *ngIf="i + 3 < images.length" (swipeleft)="onDragLeft(i+3)" (swipedown)="onDragDown(i+3)" (swipeup)="onDragUp(i+3)"
+            (swiperight)="onDragRight(i+3)">
             <img src="{{images[i + 3].src}}" width="100%">
           </div>
         </div>

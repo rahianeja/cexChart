@@ -3,6 +3,7 @@ import { NavController, NavParams } from 'ionic-angular';
 import { AlertController } from 'ionic-angular';
 import * as $ from "jquery";
 
+
 @Component({
   selector: 'page-gameplay',
   templateUrl: 'gameplay.html'
@@ -10,16 +11,15 @@ import * as $ from "jquery";
 
 export class Gameplay {
 
+  swipe(event){
+    if(event.direction === 1){
+      console.log("ho gya, take break");
+    }
+    }
+
   constructor(public navCtrl: NavController, public navParam: NavParams, public alertCtrl: AlertController) {
 
     this.images = [];
-    var shuffle = function (o) {
-      for (var j, x, i = o.length; i; j = Number(Math.random() * i), x = o[--i], o[i] = o[j], o[j] = x);
-      //var temp = o[15];
-      //o[15]=o[14];
-      //o[14] = temp;
-      return o;
-    }
 
     var shuffleArray = function(array) {
       var m = array.length, t, i;
@@ -64,6 +64,7 @@ export class Gameplay {
   onDragRight: any;
   onDragUp: any;
   onDragDown: any;
+  // swipe: any;
 
 
   ngOnInit() {
@@ -170,17 +171,14 @@ export class Gameplay {
     // }
 
 
-
-
-
-
     this.onDragLeft = function (index) {
+      console.log("dragged Left"+index);
       var flag: any;
-      $('img[src$="' + this.images[index].src + '"]').on('touchend', function () {
-        flag = 0;
-      })
+      // $('img[src$="' + this.images[index].src + '"]').on('touchend', function () {
+      //   flag = 0;
+      // })
 
-      if (flag == 0) {
+      // if (flag == 0) {
         // if($scope.images[index-1].src == "img/"+puzzleFolder+"/text"+15+".png"){
         if (1) {
 
@@ -193,15 +191,16 @@ export class Gameplay {
 
           $('img[src$="' + this.images[index].src + '"]').addClass('animated slideInRight');
           $('img[src$="' + this.images[index - 1].src + '"]').addClass('animated slideInLeft');
-          setTimeout(function () {
-            $('img[src$="' + this.images[index].src + '"]').removeAttr('class');
-            $('img[src$="' + this.images[index - 1].src + '"]').removeAttr('class');
-          }, 900);
+          _this=this
+          setTimeout(function (_this) {
+            $('img[src$="' + _this.images[index].src + '"]').removeAttr('class');
+            $('img[src$="' + _this.images[index - 1].src + '"]').removeAttr('class');
+          }, 900, this);
 
           if (this.checkPuzzleCracked()) {
             showAlert();
           }
-          var audio = new Audio('img/swipe.mp3');
+          var audio = new Audio('assets/imgs/img/swipe.mp3');
           audio.play();
         } else {
           $('img[src$="' + this.images[index - 1].src + '"]').addClass('animated tada');
@@ -211,11 +210,11 @@ export class Gameplay {
             $('img[src$="' + this.images[index].src + '"]').removeClass('animated tada');
           }, 3000);
 
-          var audio = new Audio('img/noswipe.mp3');
+          var audio = new Audio('assets/imgs/img/noswipe.mp3');
           audio.play();
         }
-      }
-      flag += 1;
+      // }
+      // flag += 1;
 
     }
 
@@ -224,12 +223,12 @@ export class Gameplay {
 
 
     this.onDragRight = function (index) {
-      var flag: any;
-      $('img[src$="' + this.images[index].src + '"]').on('touchend', function () {
-        flag = 0;
-      })
+      // var flag: any;
+      // $('img[src$="' + this.images[index].src + '"]').on('touchend', function () {
+      //   flag = 0;
+      // })
 
-      if (flag == 0) {
+      // if (flag == 0) {
         // if($scope.images[index+1].src == "img/"+puzzleFolder+"/text"+15+".png"){
         if (1) {
           var toSrc = this.images[index + 1].src;
@@ -241,15 +240,15 @@ export class Gameplay {
 
           $('img[src$="' + this.images[index].src + '"]').addClass('animated slideInLeft');
           $('img[src$="' + this.images[index + 1].src + '"]').addClass('animated slideInRight');
-          setTimeout(function () {
-            $('img[src$="' + this.images[index].src + '"]').removeAttr('class');
-            $('img[src$="' + this.images[index + 1].src + '"]').removeAttr('class');
-          }, 900);
+          setTimeout(function (_this) {
+            $('img[src$="' + _this.images[index].src + '"]').removeAttr('class');
+            $('img[src$="' + _this.images[index + 1].src + '"]').removeAttr('class');
+          }, 900, this);
 
           if (this.checkPuzzleCracked()) {
             showAlert();
           }
-          var audio = new Audio('img/swipe.mp3');
+          var audio = new Audio('assets/imgs/img/swipe.mp3');
           audio.play();
         } else {
           $('img[src$="' + this.images[index + 1].src + '"]').addClass('animated tada');
@@ -262,18 +261,18 @@ export class Gameplay {
           audio.play();
 
         }
-      }
-      flag += 1;
+      // }
+      // flag += 1;
 
     }
 
     this.onDragUp = function (index) {
-      var flag: any;
-      $('img[src$="' + this.images[index].src + '"]').on('touchend', function () {
-        flag = 0;
-      })
+      // var flag: any;
+      // $('img[src$="' + this.images[index].src + '"]').on('touchend', function () {
+      //   flag = 0;
+      // })
 
-      if (flag == 0) {
+      // if (flag == 0) {
         // if(this.images[index-4].src == "img/"+puzzleFolder+"/text"+15+".png"){
         if (1) {
           var toSrc = this.images[index - 4].src;
@@ -294,7 +293,7 @@ export class Gameplay {
           if (this.checkPuzzleCracked()) {
             showAlert();
           }
-          var audio = new Audio('img/swipe.mp3');
+          var audio = new Audio('assets/imgs/img/swipe.mp3');
           audio.play();
         } else {
           $('img[src$="' + this.images[index - 4].src + '"]').addClass('animated tada');
@@ -307,18 +306,18 @@ export class Gameplay {
           var audio = new Audio('img/noswipe.mp3');
           audio.play();
         }
-      }
-      flag += 1;
+      // }
+      // flag += 1;
 
     }
 
     this.onDragDown = function (index) {
-      var flag: any;
-      $('img[src$="' + this.images[index].src + '"]').on('touchend', function () {
-        flag = 0;
-      })
+      // var flag: any;
+      // $('img[src$="' + this.images[index].src + '"]').on('touchend', function () {
+      //   flag = 0;
+      // })
 
-      if (flag == 0) {
+      // if (flag == 0) {
         // if(this.images[index+4].src == "img/"+puzzleFolder+"/text"+15+".png"){
         if (1) {
           var toSrc = this.images[index + 4].src;
@@ -338,7 +337,7 @@ export class Gameplay {
           if (this.checkPuzzleCracked()) {
             showAlert();
           }
-          var audio = new Audio('img/swipe.mp3');
+          var audio = new Audio('assets/imgs/img/swipe.mp3');
           audio.play();
         } else {
           $('img[src$="' + this.images[index + 4].src + '"]').addClass('animated tada');
@@ -351,8 +350,8 @@ export class Gameplay {
           audio.play();
 
         }
-      }
-      flag += 1;
+      // }
+      // flag += 1;
 
     }
 
