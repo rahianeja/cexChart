@@ -8,14 +8,16 @@ import { CommonProvider } from '../../providers/common/common';
 const bannerConfig: AdMobFreeBannerConfig = {
   // add your config here
   // for the sake of this example we will just use the test config
-  isTesting: true,
+  id:'ca-app-pub-7258311048762690/9032962367',
+  isTesting: false,
   autoShow: true
  };
 
  const interConfig: AdMobFreeInterstitialConfig = {
   // add your config here
   // for the sake of this example we will just use the test config
-  isTesting: true,
+  id:'ca-app-pub-7258311048762690/1509695563',
+  isTesting: false,
   autoShow: true
  };
 
@@ -61,6 +63,10 @@ export class Gameplay {
         this.images.push({ id: i, src: "assets/imgs/img/" + this.navParam.data.puzzleItem + "/text" + i + ".png" });
       }
       this.images = shuffleArray(this.images);
+      // For testing puzzle cracked scenario
+      // var temp = this.images[2];
+      // this.images[2] = this.images[3];
+      // this.images[3] = temp;
     }
     this.loadImages();
     console.log("what images contain:" + this.images);
@@ -125,6 +131,25 @@ export class Gameplay {
     }
   }
 
+  ionViewWillLeave() {
+
+    let _this=this;
+    this.admobFree.interstitial.config(interConfig);
+    this.admobFree.interstitial.prepare()
+    .then(() => {
+
+      // currently provider not working
+      if(_this.isOpenedOnce.openedOnce) { _this.admobFree.interstitial.show();}
+      else { _this.isOpenedOnce.openedOnce = true; }
+      // Not showing on 1st load.
+
+      //  Ad is ready
+      // if we set autoShow to false, then we will need to call the show method here
+    })
+    .catch(e => console.log(e));
+
+  }
+
   ngOnInit() {
 
     this.admobFree.banner.config(bannerConfig);
@@ -135,18 +160,7 @@ export class Gameplay {
     })
     .catch(e => console.log(e));
 
-  let _this=this;
-    this.admobFree.interstitial.config(interConfig);
-    this.admobFree.interstitial.prepare()
-    .then(() => {
-      if(_this.isOpenedOnce.openedOnce) { _this.admobFree.interstitial.show();}
-      else { _this.isOpenedOnce.openedOnce = true; }
-      // Not showing on 1st load.
-
-      //  Ad is ready
-      // if we set autoShow to false, then we will need to call the show method here
-    })
-    .catch(e => console.log(e));
+  
 
     // this.navCtrl.push(GameTypePage, {
     //   level: "1"
@@ -193,15 +207,15 @@ export class Gameplay {
     }
 
     // An alert dialog
-    var showAlert = function () {
-      const alert = this.alertCtrl.create({
+    var showAlert = function (_this) {
+      const alert = _this.alertCtrl.create({
         title: 'Awesome !',
         subTitle: 'You cracked the puzzle, superb !',
         buttons: ['OK']
       });
       alert.present();
 
-      this.navCtrl.pop();
+      _this.navCtrl.pop();
 
     };
 
@@ -245,7 +259,7 @@ export class Gameplay {
       }, 600, this);
 
       if (this.checkPuzzleCracked()) {
-        showAlert();
+        showAlert(this);
       }
       var audio = new Audio('assets/imgs/img/swipe.mp3');
       audio.play();
@@ -283,7 +297,7 @@ export class Gameplay {
       }, 600, this);
 
       if (this.checkPuzzleCracked()) {
-        showAlert();
+        showAlert(this);
       }
       var audio = new Audio('assets/imgs/img/swipe.mp3');
       audio.play();
@@ -320,7 +334,7 @@ export class Gameplay {
 
 
       if (this.checkPuzzleCracked()) {
-        showAlert();
+        showAlert(this);
       }
       var audio = new Audio('assets/imgs/img/swipe.mp3');
       audio.play();
@@ -354,7 +368,7 @@ export class Gameplay {
       }, 600, this);
 
       if (this.checkPuzzleCracked()) {
-        showAlert();
+        showAlert(this);
       }
       var audio = new Audio('assets/imgs/img/swipe.mp3');
       audio.play();

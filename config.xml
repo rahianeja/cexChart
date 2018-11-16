@@ -1,5 +1,5 @@
 <?xml version='1.0' encoding='utf-8'?>
-<widget id="com.rohit.xteam.bugattiPuzzle" version="7.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
+<widget id="com.xteam.bugattiPuzzle" version="7.0.0" xmlns="http://www.w3.org/ns/widgets" xmlns:cdv="http://cordova.apache.org/ns/1.0">
     <name>Bugatti Game</name>
     <description>A game produced for killing time in with dream cars around. Bugatti puzzle is made for most smartphones and is not memory killer or storage reducer. It simply runs and throws puzzles at you to solve them.
         Bugatti puzzle game is made in february 2017. Fun game and supercar experience.</description>

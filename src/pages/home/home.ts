@@ -7,7 +7,8 @@ import { CommonProvider } from '../../providers/common/common';
 const rewardedVideoConfig: AdMobFreeRewardVideoConfig = {
   // add your config here
   // for the sake of this example we will just use the test config
-  isTesting: true,
+  id:'ca-app-pub-7258311048762690/5471092065',
+  isTesting: false,
   autoShow: false
  };
 
@@ -33,7 +34,7 @@ export class HomePage {
       this.admobFree.rewardVideo.isReady().then(()=>{
         this.admobFree.rewardVideo.show();
         this.enabledBonusLevel1 = true;
-      });
+      }).catch(e => console.log(e));
     }
   }
 
@@ -44,7 +45,7 @@ export class HomePage {
       this.admobFree.rewardVideo.isReady().then(()=>{
         this.admobFree.rewardVideo.show();
         this.enabledBonusLevel2 = true;
-      });
+      }).catch(e => console.log(e));
     }
   }
 
