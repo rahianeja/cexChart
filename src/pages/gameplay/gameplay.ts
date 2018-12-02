@@ -8,15 +8,18 @@ import { CommonProvider } from '../../providers/common/common';
 const bannerConfig: AdMobFreeBannerConfig = {
   // add your config here
   // for the sake of this example we will just use the test config
-  id:'ca-app-pub-7258311048762690/9032962367',
+  id:'ca-app-pub-7258311048762690/9032962367', // android
+  // id:'ca-app-pub-7258311048762690/9088166588', //ios
   isTesting: false,
+  bannerAtTop: false,
   autoShow: true
  };
 
  const interConfig: AdMobFreeInterstitialConfig = {
   // add your config here
   // for the sake of this example we will just use the test config
-  id:'ca-app-pub-7258311048762690/1509695563',
+  id:'ca-app-pub-7258311048762690/1509695563',//android
+  // id:'ca-app-pub-7258311048762690/5972663057', //ios
   isTesting: false,
   autoShow: true
  };

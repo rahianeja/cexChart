@@ -7,7 +7,8 @@ import { CommonProvider } from '../../providers/common/common';
 const rewardedVideoConfig: AdMobFreeRewardVideoConfig = {
   // add your config here
   // for the sake of this example we will just use the test config
-  id:'ca-app-pub-7258311048762690/5471092065',
+  id:'ca-app-pub-7258311048762690/5471092065',//android
+  // id:'ca-app-pub-7258311048762690/2583748853', //ios
   isTesting: false,
   autoShow: false
  };

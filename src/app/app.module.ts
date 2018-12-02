@@ -38,7 +38,7 @@ export class MyHammerConfig extends HammerGestureConfig  {
   imports: [
     BrowserModule,
     IonicSwipeAllModule,
-    IonicModule.forRoot(MyApp)
+    IonicModule.forRoot(MyApp, {swipeBackEnabled: false})
   ],
   bootstrap: [IonicApp],
   entryComponents: [
