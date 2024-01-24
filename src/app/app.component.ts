@@ -1,22 +1,48 @@
 import { Component } from '@angular/core';
-import { Platform } from 'ionic-angular';
-import { StatusBar } from '@ionic-native/status-bar';
-import { SplashScreen } from '@ionic-native/splash-screen';
-
-import { HomePage } from '../pages/home/home';
+import { AdMob, AdMobInitializationOptions } from '@capacitor-community/admob';
+import { TranslateService } from '@ngx-translate/core';
+import {
+  AppTrackingTransparency,
+  // AppTrackingStatusResponse,
+} from 'capacitor-plugin-app-tracking-transparency';
 
 @Component({
-  templateUrl: 'app.html'
+  selector: 'app-root',
+  templateUrl: 'app.component.html',
+  styleUrls: ['app.component.scss'],
 })
-export class MyApp {
-  rootPage:any = HomePage;
-
-  constructor(platform: Platform, statusBar: StatusBar, splashScreen: SplashScreen) {
-    platform.ready().then(() => {
-      // Okay, so the platform is ready and our plugins are available.
-      // Here you can do any higher level native things you might need.
-      statusBar.styleDefault();
-      splashScreen.hide();
-    });
+export class AppComponent {
+  constructor( private translate: TranslateService ) {
+    this.initialize();
   }
+
+  async initialize() {
+    const response = await AppTrackingTransparency.getStatus();
+    const {status} = await AdMob.trackingAuthorizationStatus();
+
+    const admobOptions: AdMobInitializationOptions = {
+      testingDevices: [''],
+      initializeForTesting: false, //istesting
+      // other properties if needed...
+    };
+    
+    // Call the initialize method with the options
+    AdMob.initialize(admobOptions);
+    
+    // Separately call the requestTrackingAuthorization method
+    AdMob.requestTrackingAuthorization().then((status) => {
+      // Handle the tracking authorization status
+    });
+
+    
+    
+    // AdMob.initialize({
+    //   requestTrackingAuthorization: true,
+    //   testingDevices: [''],
+    //   initializeForTesting: true, //istesting
+    // });
+    this.translate.setDefaultLang('en'); 
+    this.translate.use('en');
+  }
+
 }

@@ -1,7 +1,7 @@
 {
-  "name": "BugattiIonicv3",
+  "name": "croatiaTour",
   "integrations": {
-    "cordova": {}
+    "capacitor": {}
   },
-  "type": "ionic-angular"
+  "type": "angular"
 }

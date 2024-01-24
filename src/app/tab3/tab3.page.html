@@ -1,0 +1,67 @@
+<ion-content scroll="false" class="bgColorLinen" scroll-y="false">
+
+  <div class="gameplayBG"></div>
+
+  <div class="cntntGP">
+
+      <div  id="timer">
+          <span class="timerStyle" [innerHTML]="timer"></span>
+      </div>
+      <div class="puzzleArea">
+          <div *ngFor="let image of images; let i=index">
+              <div class="row rowHeightFix topRow" *ngIf="i % 4 === 0">
+                  <div class="col col-25 colHeightFix" *ngIf="i < images.length" (swipeleft)="onDragLeft(i)" (swipedown)="onDragDown(i)" (swipeup)="onDragUp(i)" (swiperight)="onDragRight(i)">
+                      <img [src]="images[i].src" width="100%" class="animated delay-1s flipInX ">
+                  </div>
+                  <div class="col col-25 colHeightFix" *ngIf="i + 1 < images.length" (swipeleft)="onDragLeft(i+1)" (swipedown)="onDragDown(i+1)" (swipeup)="onDragUp(i+1)" (swiperight)="onDragRight(i+1)">
+                      <img src="{{images[i + 1].src}}" width="100%" class="animated delay-1s flipInX ">
+                  </div>
+                  <div class="col col-25 colHeightFix" *ngIf="i + 2 < images.length" (swipeleft)="onDragLeft(i+2)" (swipedown)="onDragDown(i+2)" (swipeup)="onDragUp(i+2)" (swiperight)="onDragRight(i+2)">
+                      <img src="{{images[i + 2].src}}" width="100%" class="animated delay-1s flipInX">
+                  </div>
+                  <div class="col col-25 colHeightFix" *ngIf="i + 3 < images.length" (swipeleft)="onDragLeft(i+3)" (swipedown)="onDragDown(i+3)" (swipeup)="onDragUp(i+3)" (swiperight)="onDragRight(i+3)">
+                      <img src="{{images[i + 3].src}}" width="100%" class="animated flipInX delay-1s">
+                  </div>
+              </div>
+          </div>
+      </div>
+      <div class="puzzleTip">
+        Tip: Swipe to switch pieces next to each other, either on the right or below.
+    </div>
+      <div class="row">
+          <div class="col text-center">
+              <hr style="margin: 0">
+              <div class="text-center padding">
+                  <Button ion-button class=" ion-button btnStart  ion-icon ion-arrow-expand btnStartNow animated tada  delay-1s gameFont bigBtn" (click)="viewImage()"> <ion-icon name="eye"></ion-icon>
+                    <span> {{viewOrigStr}}</span></Button>
+         
+                  <Button ion-button ng-hide="isHidden" class=" ion-button btnStart icon ion-refresh  btnStartNow animated tada  delay-1s gameFont medBtn" (click)="reload()"><ion-icon name="refresh"></ion-icon>{{restartStr}}</Button>
+                  <Button ion-button class=" ion-button btnStart icon ion-home btnStartNow animated tada  delay-1s gameFont medBtn" (click)="goHome()"> <ion-icon name="home"></ion-icon> {{homeStr}}</Button>
+              </div>
+          </div>
+      </div>
+
+      <!-- <div class="row">
+        <div class="col text-center">
+            <hr>
+            <div class="text-center padding">
+          
+                <button ion-button (click)="viewImage()">
+                    <ion-icon name="eye"></ion-icon>
+                </button>
+         
+                <button ion-button (click)="reload()">
+                    <ion-icon name="refresh"></ion-icon>
+                </button>
+      
+                <button ion-button (click)="goHome()">
+                    <ion-icon name="home"></ion-icon>
+                </button>
+            </div>
+            
+            
+        </div>
+    </div> -->
+      <img width="100px" height="100px" class="handCls" src="assets/imgs/img/handup.png">
+  </div>
+</ion-content>

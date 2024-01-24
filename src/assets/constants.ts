@@ -1,0 +1,10 @@
+export const NORMAL_GAME = 'Start Game';
+export const TIME_CHALLENGE = 'Time Challenge';
+export const MAIN_MENU = 'Main Menu';
+export const AWESOME = 'Awesome !';
+export const CRACKED_PUZZLE_DESC = 'Puzzle won in';
+export const OK = 'OK';
+export const VIEW_ORIGINAL = 'View Original';
+export const RESTART = 'Restart';
+export const HOME = 'Home';
+export const MUTE_MUSIC = 'Mute Music';

@@ -1,0 +1,37 @@
+Android:
+ca-app-pub-7258311048762690~9543690762
+IOS:
+ca-app-pub-7258311048762690~4653503378
+
+Add in ios info.plist file at top level in Dict tab:
+	<key>GADIsAdManagerApp</key>
+<true/>
+<key>GADApplicationIdentifier</key>
+<string>ca-app-pub-7258311048762690~4653503378</string>
+<key>SKAdNetworkItems</key>
+<array>
+  <dict>
+    <key>SKAdNetworkIdentifier</key>
+    <string>cstr6suwn9.skadnetwork</string>
+  </dict>
+</array>
+<key>NSUserTrackingUsageDescription</key>
+<string>This identifier will be used to deliver personalized ads to you.</string>
+
+
+	<key>GADIsAdManagerApp</key>
+<true/>
+<key>GADApplicationIdentifier</key>
+<string>ca-app-pub-7258311048762690~4653503378</string>
+<key>SKAdNetworkItems</key>
+<array>
+  <dict>
+    <key>SKAdNetworkIdentifier</key>
+    <string>cstr6suwn9.skadnetwork</string>
+  </dict>
+</array>
+<key>NSUserTrackingUsageDescription</key>
+<string>This identifier will be used to deliver personalized ads to you.</string>
+
+To generate icons:
+npx capacitor-assets generate

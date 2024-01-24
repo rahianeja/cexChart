@@ -1,0 +1,242 @@
+.col {
+    padding: 0;
+}
+
+.row {
+    padding: 0;
+}
+
+#timer {
+    text-align: center;
+    font-size: 3em;
+    /* position: absolute; */
+    height: 35px;
+    color: firebrick;
+    padding-top: 7px;
+    bottom: 50px;
+}
+
+.timerStyle {
+    /* border: 1px solid; */
+}
+
+.gameThumbs {
+    width: 100%;
+    /* border: 3px solid black; */
+    padding: 3px;
+    background: darkcyan;
+}
+
+.title {
+    text-align: center !important;
+    color: white !important;
+}
+
+.bar {
+    background-color: #424242 !important;
+}
+
+.whtLambo {
+    /* background-color: #202020; */
+}
+
+.raceLambo {
+    /* background-color: #313131; */
+}
+
+.tronLambo {
+    /* background-color: #424242; */
+}
+
+.consoleLambo {
+    /* background-color: #525252; */
+}
+
+.steerLambo {
+    /* background-color: #626262; */
+}
+
+.topSpan {
+    position: absolute;
+    right: 10px;
+}
+
+.bigBtn {
+    // height: 30px;
+    background-image: url("../../assets/imgs/img/buttonBG.png");
+    background-size: cover;
+    width: 128px;
+    height: 41px;
+    margin: 10px;
+    border-radius: 12px;
+}
+.level-info-labels{
+    width: 175px;
+    margin-left: auto;
+    margin-right: auto;
+    text-align: left;
+}
+.infoLabel{
+    font-weight: bold;
+    font-size: 20px;
+    background: transparent;
+    color: white;
+    width: 250px;
+    height: 55px;
+}
+
+.instructionText{
+    color: white;
+    list-style-type: none;
+    list-style-type: none;
+    text-align: left;
+    padding-left: 28px;
+}
+
+.bottomConsole {}
+
+.mainBg {
+    // background-image: url('../../assets/imgs/img/background.png');
+    // background-image: url(../../img/background.png);
+    background-repeat: no-repeat;
+    background-size: cover;
+}
+
+.bgColorLinen {
+    background-color: linen;
+}
+
+.brownText {
+    color: brown;
+}
+
+.containerImg {
+    position: relative;
+}
+
+.imgPlay {
+    position: absolute;
+    bottom: 7px;
+    right: 1px;
+    height: 6em;
+}
+
+.btnStart {
+    background-color: #F9D967;
+}
+
+.btnStartNow {
+    background-color: #e13838;
+}
+
+.btnLevels {
+    font-size: 30px;
+    border: 3px solid;
+}
+
+.gameFont {
+   
+    font-weight: bold;
+    border: 2px solid;
+    font-size: 20px;
+    background: transparent;
+    border: 3px solid rgb(8, 194, 8);
+    color: white;
+    width: 250px;
+    height: 55px;
+}
+
+.bgColorLinen {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    overflow: hidden;
+}
+
+.cntnt {
+    text-align: center;
+    position: relative;
+    top: 30%;
+    -ms-transform: translateY(-30%);
+    transform: translateY(-30%);
+}
+
+.imgGamePlay {
+    width: 90%;
+    // padding-top: 5%;
+    border: 3px solid green;
+}
+
+.bgColorLinen .vid {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    /* The following will size the video to fit the full container. Not necessary, just nice.*/
+    min-width: 100%;
+    min-height: 100%;
+    -webkit-transform: translate(-50%, -50%);
+    -moz-transform: translate(-50%, -50%);
+    -ms-transform: translate(-50%, -50%);
+    transform: translate(-50%, -50%);
+    z-index: 0;
+}
+
+.bgColorLinen .cntnt {
+    position: relative;
+    z-index: 1;
+}
+
+
+html {
+    height: 100%;
+    background: #223;
+    display: grid;
+    place-items: center;
+  }
+  
+  .animatedBorder {
+    --border-size: 3px;
+    --border-angle: 0turn;
+    width: 250px;
+    height: 55px;
+    background-image: conic-gradient(
+        from var(--border-angle),
+        #213,
+        #112 50%,
+        #213
+      ),
+      conic-gradient(from var(--border-angle), transparent 20%, #08f, #f03);
+    background-size: calc(100% - (var(--border-size) * 2))
+        calc(100% - (var(--border-size) * 2)),
+      cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+  
+    animation: bg-spin 2s linear infinite;
+    @keyframes bg-spin {
+      to {
+        --border-angle: 5turn;
+      }
+    }
+
+  }
+  
+  @property --border-angle {
+    syntax: "<angle>";
+    inherits: true;
+    initial-value: 0turn;
+  }
+  
+
+  .floating {  
+    animation-name: floating;
+    animation-duration: 3s;
+    animation-iteration-count: infinite;
+    animation-timing-function: ease-in-out;
+}
+ 
+@keyframes floating {
+    0% { transform: translate(0,  0px); }
+    50%  { transform: translate(0, 15px); }
+    100%   { transform: translate(0, -0px); }    
+}

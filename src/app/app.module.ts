@@ -1,60 +1,52 @@
-import { NgModule, ErrorHandler } from '@angular/core';
+import { NgModule } from '@angular/core';
 import { BrowserModule } from '@angular/platform-browser';
-import { IonicApp, IonicModule, IonicErrorHandler } from 'ionic-angular';
-import { MyApp } from './app.component';
+import { RouteReuseStrategy } from '@angular/router';
 
-import { HammerGestureConfig, HAMMER_GESTURE_CONFIG } from '@angular/platform-browser';
+import { IonicModule, IonicRouteStrategy } from '@ionic/angular';
+
+import { AppRoutingModule } from './app-routing.module';
+import { AppComponent } from './app.component';
+import {TranslateLoader, TranslateModule} from '@ngx-translate/core';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
+import { TranslateHttpLoader } from '@ngx-translate/http-loader';
+import { CommonProvider } from '../app/common';
+import { HammerModule, HammerGestureConfig, HAMMER_GESTURE_CONFIG } from '@angular/platform-browser';
 import * as Hammer from 'hammerjs';
 
-import { IonicSwipeAllModule } from 'ionic-swipe-all';
-
-import { Gameplay } from '../pages/gameplay/gameplay';
-import { HomePage } from '../pages/home/home';
-import { TabsPage } from '../pages/tabs/tabs';
-import { GameTypePage } from '../pages/game-type/game-type'
-
-import { StatusBar } from '@ionic-native/status-bar';
-import { SplashScreen } from '@ionic-native/splash-screen';
-import { AdMobFree } from '@ionic-native/admob-free';
-import { CommonProvider } from '../providers/common/common';
-
-
-// create a class that overrides hammer default config
-
-export class MyHammerConfig extends HammerGestureConfig  {
-  overrides = <any>{
+export class MyHammerConfig extends HammerGestureConfig {
+  override overrides = <any>{
     'swipe': { direction: Hammer.DIRECTION_ALL } // override default settings
   }
 }
 
+export function createTranslateLoader(http: HttpClient) {
+  return new TranslateHttpLoader(http, './assets/i18n/', '.json');
+}
+
 @NgModule({
-  declarations: [
-    MyApp,
-    Gameplay,
-    GameTypePage,
-    HomePage,
-    TabsPage
-  ],
-  imports: [
+  declarations: [AppComponent],
+  imports: [BrowserModule, IonicModule.forRoot(), AppRoutingModule, TranslateModule.forRoot(),
     BrowserModule,
-    IonicSwipeAllModule,
-    IonicModule.forRoot(MyApp, {swipeBackEnabled: false})
-  ],
-  bootstrap: [IonicApp],
-  entryComponents: [
-    MyApp,
-    Gameplay,
-    GameTypePage,
-    HomePage,
-    TabsPage
+    HammerModule,
+    HttpClientModule,
+    TranslateModule.forRoot({
+        loader: {
+            provide: TranslateLoader,
+            useFactory: (createTranslateLoader),
+            deps: [HttpClient],
+        },
+        defaultLanguage: 'en'
+    })
   ],
   providers: [
-    StatusBar,
-    AdMobFree,
-    SplashScreen,
     CommonProvider,
-    {provide: ErrorHandler, useClass: IonicErrorHandler},
-    {provide: HAMMER_GESTURE_CONFIG, useClass: MyHammerConfig}
-  ]
+    { provide: RouteReuseStrategy, useClass: IonicRouteStrategy },
+    {
+      provide: HAMMER_GESTURE_CONFIG,
+      useClass: MyHammerConfig
+    },
+
+    { provide: RouteReuseStrategy, useClass: IonicRouteStrategy,  }],
+  bootstrap: [AppComponent],
 })
 export class AppModule {}
