@@ -1,0 +1,19 @@
+<lint-module
+    format="1"
+    dir="/Users/rohitaneja/dev-hybrid/bugattipuzzle-ionic-v3/android/app"
+    name=":app"
+    type="APP"
+    maven="android:app:"
+    agpVersion="8.0.0"
+    buildFolder="build"
+    bootClassPath="/Users/rohitaneja/Library/Android/sdk/platforms/android-33/android.jar:/Users/rohitaneja/Library/Android/sdk/build-tools/30.0.3/core-lambda-stubs.jar"
+    javaSourceLevel="17"
+    compileTarget="android-33"
+    neverShrinking="true">
+  <lintOptions
+      abortOnError="true"
+      absolutePaths="true"
+      checkReleaseBuilds="true"
+      explainIssues="true"/>
+  <variant name="release"/>
+</lint-module>

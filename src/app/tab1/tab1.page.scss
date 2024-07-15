@@ -325,3 +325,13 @@ ion-content {
   background-color: #000;
   border-top: 5px solid #192231;
 }
+
+.moreLevelsText{
+  font-size: 15px;
+  color:white;
+  font-weight: bold;
+}
+
+.twoSpans{
+  grid-column: span 2
+}

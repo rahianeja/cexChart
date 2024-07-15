@@ -17,7 +17,7 @@ export class Tab1Page {
   enabledBonusLevel2 = false;
   constructor(private router: Router, public popoverController: PopoverController) { }
 
-  levels: number[] = [1, 2, 4, 5,  8, 9, 10, 11, 12, 13, 14, 16, 18, 20, 21, 23, 24, 25, 27, 28];
+  levels: number[] = [1, 2, 4, 5,  8, 9];
   // maps: string[] = ['Sweden', 'Africa', 'India', 'Spain', 'France', 'Japan', 'Thailand', 'Sri Lanka', 'United Kingdom', 'Canada', 'Singapore', 'Australia', 'USA', 'Spain'];
 
   lvl7_bonus =  () => {
@@ -104,7 +104,7 @@ export class Tab1Page {
 
   async showBanner() {
     const options: BannerAdOptions = {
-      adId: 'ca-app-pub-7258311048762690/9088166588',
+      adId: 'ca-app-pub-7258311048762690/1964772612', //ios supercar game banner
       adSize: BannerAdSize.BANNER,
       position: BannerAdPosition.BOTTOM_CENTER,
       margin: 0,

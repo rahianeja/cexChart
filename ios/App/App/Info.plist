@@ -5,7 +5,7 @@
 	<key>CFBundleDevelopmentRegion</key>
 	<string>en</string>
 	<key>CFBundleDisplayName</key>
-        <string>Bugatti Game</string>
+        <string>Supercar Game</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -19,18 +19,15 @@
 	<key>CFBundleShortVersionString</key>
 	<string>$(MARKETING_VERSION)</string>
 	<key>CFBundleVersion</key>
-
-		<string>$(CURRENT_PROJECT_VERSION)</string>
-		<key>GADApplicationIdentifier</key>
-	<string>ca-app-pub-7258311048762690~9589817465</string>
-	<key>GADIsAdManagerApp</key>
-	<true/>
-	<key>LSRequiresIPhoneOS</key>
-	<true/>
-	<key>NSUserTrackingUsageDescription</key>
-	<string>To help improve quality of ads we show.</string>
-	<key>LSRequiresIPhoneOS</key>
-	<true/>
+	<string>$(CURRENT_PROJECT_VERSION)</string>
+    <key>GADApplicationIdentifier</key>
+    <string>ca-app-pub-7258311048762690~9589817465</string>
+    <key>GADIsAdManagerApp</key>
+    <true/>
+    <key>LSRequiresIPhoneOS</key>
+    <true/>
+    <key>NSUserTrackingUsageDescription</key>
+    <string>To help improve quality of ads we show.</string>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>

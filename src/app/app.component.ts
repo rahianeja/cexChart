@@ -22,7 +22,7 @@ export class AppComponent {
 
     const admobOptions: AdMobInitializationOptions = {
       testingDevices: [''],
-      initializeForTesting: false, //istesting
+      initializeForTesting: true, //istesting
       // other properties if needed...
     };
     

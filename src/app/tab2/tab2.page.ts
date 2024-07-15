@@ -43,7 +43,7 @@ export class Tab2Page {
     });
   
     const options: AdOptions = {
-      adId: 'ca-app-pub-7258311048762690/5972663057', // IOS interstitial
+      adId: 'ca-app-pub-7258311048762690/3827506866', // IOS interstitial supercar game
       isTesting: false
       // npa: true
     };

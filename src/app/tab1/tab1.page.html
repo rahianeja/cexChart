@@ -8,7 +8,7 @@
         <!-- <ion-icon name="settings-outline" class="settingsBtnInner" (click)="presentPopover($event)"></ion-icon> -->
     </div>
     <div class="row rows">
-        <div class="col columns" *ngFor="let level of levels; let i = index">
+        <div class="col columns twoSpans" *ngFor="let level of levels; let i = index">
           <div class="containerImg text-center steerLambo puzzle-tile">
             <img [src]="'assets/imgs/img/levels/lvl' + level + '/main.jpg'" class="gameThumbs" (click)="launchPlayScreen('lvl' + level)">
             <img [src]="'assets/imgs/img/play.png'" class="imgPlay pulseAnim" (click)="launchPlayScreen('lvl' + level)">
@@ -17,8 +17,9 @@
           </div>
           <!-- <div class="level-name puzzle-tile">{{ maps[i] }}</div> -->
         </div>
+        <span class="moreLevelsText twoSpans">More levels coming soon...</span>
       </div>
-     
+
 </ion-content>
 <ion-footer >
   <ion-toolbar>
