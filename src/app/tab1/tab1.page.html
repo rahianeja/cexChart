@@ -1,27 +1,20 @@
+<!-- src/app/tab1/tab1.page.html -->
 <ion-content class="padding mainBg">
-  
-    <div class="game-header floating">
-      <h1 class="game-header-title ">Select Level</h1>
-    </div>
-      
-    <div class="settingsBtn">
-        <!-- <ion-icon name="settings-outline" class="settingsBtnInner" (click)="presentPopover($event)"></ion-icon> -->
-    </div>
-    <div class="row rows">
-        <div class="col columns twoSpans" *ngFor="let level of levels; let i = index">
-          <div class="containerImg text-center steerLambo puzzle-tile">
-            <img [src]="'assets/imgs/img/levels/lvl' + level + '/main.jpg'" class="gameThumbs" (click)="launchPlayScreen('lvl' + level)">
-            <img [src]="'assets/imgs/img/play.png'" class="imgPlay pulseAnim" (click)="launchPlayScreen('lvl' + level)">
-            <img src="assets/imgs/img/newIcon.png" class="festiveLogo">
-            <!-- Additional elements or customization here -->
-          </div>
-          <!-- <div class="level-name puzzle-tile">{{ maps[i] }}</div> -->
-        </div>
-        <span class="moreLevelsText twoSpans">More levels coming soon...</span>
-      </div>
+  <div class="tab-bar">
+    <button class="tab-button" id="dayTab" (click)="updateChart('day')">Day</button>
+    <button class="tab-button" id="weekTab" (click)="updateChart('week')">Week</button>
+    <button class="tab-button" id="monthTab" (click)="updateChart('month')">Month</button>
+  </div>
 
+  <div>
+    <canvas id="canvasBTC" width="400" height="400"></canvas>
+  </div>
+  <div>
+    <canvas id="canvasETH" width="400" height="400"></canvas>
+  </div>
 </ion-content>
-<ion-footer >
+
+<ion-footer>
   <ion-toolbar>
     <ion-title class="footer-background"></ion-title>
   </ion-toolbar>
