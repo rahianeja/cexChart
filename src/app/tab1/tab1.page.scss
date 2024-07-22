@@ -351,8 +351,9 @@ canvas {
 
 .tab-bar {
   display: flex;
-  justify-content: space-around;
-  margin-bottom: 20px;
+  justify-content: center;
+  margin: 48px;
+  gap: 7px;
 }
 
 .tab-button {
@@ -360,9 +361,17 @@ canvas {
   border: none;
   background-color: #f0f0f0;
   cursor: pointer;
+  border-radius: 5px 0 5px;
 }
 
 .tab-button.active {
   background-color: #3cba9f;
   color: white;
+}
+
+.chart-description {
+  text-align: center;
+  color: white;
+  margin: 25px;
+  font-size: 14px;
 }
