@@ -280,8 +280,8 @@ export class Tab2Page {
     });
   
     const options: AdOptions = {
-      adId: 'ca-app-pub-7258311048762690/3452897184', // IOS interstitial supercar game
-      isTesting: true
+      adId: 'ca-app-pub-7258311048762690/3452897184', // IOS interstitial cex
+      isTesting: false
       // npa: true
     };
     await AdMob.prepareInterstitial(options);

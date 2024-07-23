@@ -1,4 +1,4 @@
-<ion-content class="padding mainBg">
+<ion-content class="padding mainBg" style="padding-bottom: 110px;">
   <div class="tab-bar">
     <button class="tab-button active" id="dayTab" (click)="updateChart('day')">Day</button>
     <button class="tab-button" id="weekTab" (click)="updateChart('week')">Week</button>
@@ -14,11 +14,15 @@
   <div *ngIf="chartConfig.ethChart">
     <canvas id="canvasETH" width="400" height="400"></canvas>
   </div>
+
+  <div class="banner-placeholder">
+    <!-- This is the ad container -->
+  </div>
   
 </ion-content>
 
-<ion-footer>
-  <ion-toolbar>
-    <ion-title class="footer-background"></ion-title>
+<!-- <ion-footer class="footer-container">
+  <ion-toolbar class="footer-background">
+    <div class="banner-ad"></div>
   </ion-toolbar>
-</ion-footer>
+</ion-footer> -->

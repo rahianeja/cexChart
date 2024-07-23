@@ -3,6 +3,7 @@ import { CexioService } from '../../app/services/cexservice';
 import { Chart, registerables } from 'chart.js';
 import 'chartjs-adapter-date-fns';
 import { getHeatmapChartConfig } from '../charts/heatmap-chart-config';
+import { AdMob, AdOptions, AdLoadInfo, InterstitialAdPluginEvents } from '@capacitor-community/admob';
 
 const imgExtention = '.jpg';
 @Component({
@@ -39,6 +40,39 @@ export class Tab3Page {
     // Update active class for buttons
     document.querySelectorAll('.tab-button1').forEach(btn => btn.classList.remove('active'));
     document.getElementById(`${timeFrame}Tab1`)?.classList.add('active');
+
+
+
+
+
+
+
+    let count = localStorage.getItem('opencount');
+    if (count)
+      localStorage.setItem('opencount', `${parseInt(count) + 1}`);
+    else {
+      count = '1';
+      localStorage.setItem('opencount', '1');
+    }
+    if (count && parseInt(count) % 9 === 0) {
+      console.log("count is : " + count);
+      console.log("show interstitial for count ");
+      this.interstitial();
+    }
+  }
+
+  async interstitial(): Promise<void> {
+    AdMob.addListener(InterstitialAdPluginEvents.Loaded, (info: AdLoadInfo) => {
+      // Subscribe prepared interstitial
+    });
+  
+    const options: AdOptions = {
+      adId: 'ca-app-pub-7258311048762690/3452897184', // IOS interstitial cex
+      isTesting: false
+      // npa: true
+    };
+    await AdMob.prepareInterstitial(options);
+    await AdMob.showInterstitial();
   }
   
   fetchPriceAndVolumeData() {

@@ -5,9 +5,8 @@ import 'chartjs-adapter-date-fns';
 import { getBTCChartConfig } from '../charts/btc-chart-config';
 import { getBTCChartVariantConfig } from '../charts/btc-chart-variant-config';
 import { getETHChartConfig } from '../charts/eth-chart-config';
-import { makeCombinedChart } from '../charts/btc-eth-chart-config';
-import { makeSimpleCombinedChart } from '../charts/btc-eth-simple-config';
-import { getHeatmapChartConfig } from '../charts/heatmap-chart-config';
+import { AdMob, BannerAdOptions, BannerAdPosition, BannerAdSize } from '@capacitor-community/admob';
+import { AdOptions, AdLoadInfo, InterstitialAdPluginEvents } from '@capacitor-community/admob';
 
 
 @Component({
@@ -33,6 +32,20 @@ export class Tab1Page implements OnInit {
 
   ngOnInit() {
     this.updateChart(this.timeFrame);
+    this.showBanner();
+  }
+
+  async showBanner() {
+    const options: BannerAdOptions = {
+      adId: 'ca-app-pub-7258311048762690/2167735672', //ios cex banner
+      adSize: BannerAdSize.BANNER,
+      position: BannerAdPosition.BOTTOM_CENTER,
+      margin: 0,
+      isTesting: false
+      // npa: true
+    };
+
+    await AdMob.showBanner(options);
   }
 
   updateChart(timeFrame: 'day' | 'week' | 'month') {
@@ -47,6 +60,38 @@ export class Tab1Page implements OnInit {
     // Update active class for buttons
     document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
     document.getElementById(`${timeFrame}Tab`)?.classList.add('active');
+
+
+
+
+
+
+    let count = localStorage.getItem('opencount');
+    if (count)
+      localStorage.setItem('opencount', `${parseInt(count) + 1}`);
+    else {
+      count = '1';
+      localStorage.setItem('opencount', '1');
+    }
+    if (count && parseInt(count) % 9 === 0) {
+      console.log("count is : " + count);
+      console.log("show interstitial for count ");
+      this.interstitial();
+    }
+  }
+
+  async interstitial(): Promise<void> {
+    AdMob.addListener(InterstitialAdPluginEvents.Loaded, (info: AdLoadInfo) => {
+      // Subscribe prepared interstitial
+    });
+  
+    const options: AdOptions = {
+      adId: 'ca-app-pub-7258311048762690/3452897184', // IOS interstitial cex
+      isTesting: false
+      // npa: true
+    };
+    await AdMob.prepareInterstitial(options);
+    await AdMob.showInterstitial();
   }
   
 
