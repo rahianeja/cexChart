@@ -14,21 +14,6 @@
   <div *ngIf="chartConfig.ethChart">
     <canvas id="canvasETH" width="400" height="400"></canvas>
   </div>
-  <div *ngIf="chartConfig.btcEthChart">
-    <canvas id="canvasBTCETH" width="400" height="400"></canvas>
-  </div>
-  <div *ngIf="chartConfig.simpleBtcEthChart">
-    <canvas id="canvasSimpleBTCETH" width="400" height="400"></canvas>
-  </div>
-  <div *ngIf="chartConfig.heatmapChart">
-    <canvas id="canvasHeatmap" width="400" height="400"></canvas>
-  </div>
-  <div class="chart-description" *ngIf="chartConfig.heatmapChart">
-    <p>
-      This chart displays the price of the asset over time (in yellow) along with a liquidity heatmap overlay (in cyan). The brightness of the heatmap indicates the level of liquidity, with brighter points representing higher trading volumes. Use this to identify periods of high liquidity, which can indicate significant trading activity and potential price volatility.
-    </p>
-  </div>
-  
   
 </ion-content>
 

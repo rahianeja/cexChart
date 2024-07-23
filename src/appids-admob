@@ -1,7 +1,7 @@
 Android:
 ca-app-pub-7258311048762690~9543690762
 IOS:
-ca-app-pub-7258311048762690~4653503378
+ca-app-pub-7258311048762690~5009521431
 
 Add in ios info.plist file at top level in Dict tab:
 	<key>GADIsAdManagerApp</key>

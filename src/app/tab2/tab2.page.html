@@ -1,25 +1,13 @@
-<ion-content class="bgColorLinen">
-
-  <img src='{{bgApp}}' class="vid">
-
-  <div class="cntnt">
-      <img src="{{puzzleImage}}" class="imgGamePlay animated jackInTheBox slow floating">
-      <hr>
-      <div class="text-center padding">
-        <div class="level-info-labels">
-        <ion-label class=" infoLabel ">Best Time: {{bestScore}}</ion-label><br>
-          <ion-label class=" infoLabel ">Attempts: {{attempts}}</ion-label><br>
-</div>
-          <button ion-button class="ion-button btnStartNow animated tada  delay-1s  gameFont bigBtn animatedBorder" (click)="normalGame()">{{normalGameStr}}</button>
-          <!-- <button ion-button class="ion-button btnStartNow animated tada  delay-1s  gameFont bigBtn" (click)="timeGame()">{{timeChStr}}</button> -->
-          <button ion-button class="ion-button btnStart animated bounceIn delay-1s gameFont bigBtn animatedBorder" (click)="back()">{{mainMenuStr}}</button>
-
-          <ul class="instructionText">
-            <li>Swipe to move pieces.</li>
-            <li>Complete the puzzle to record your time.</li>
-          </ul>
-
-      </div>
+<ion-content class="mainBg">
+  <div class="tab-bar">
+    <button class="tab-button2 active" id="dayTab2" (click)="updateChart('day')">Day</button>
+    <button class="tab-button2" id="weekTab2" (click)="updateChart('week')">Week</button>
+    <button class="tab-button2" id="monthTab2" (click)="updateChart('month')">Month</button>
   </div>
-
+  <div *ngIf="chartConfig.btcEthChart">
+    <canvas id="canvasBTCETH" width="400" height="400"></canvas>
+  </div>
+  <div *ngIf="chartConfig.simpleBtcEthChart">
+    <canvas id="canvasSimpleBTCETH" width="400" height="400"></canvas>
+  </div>
 </ion-content>

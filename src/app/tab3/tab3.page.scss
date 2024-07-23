@@ -1,204 +1,55 @@
-page-contact {}
-
-.rowHeightFix {
-    display: flex;
-    // flex-wrap: wrap;
-}
-
-.colHeightFix {
-    display: flex;
-    flex-direction: column;
-}
-
-.text-center {
-    text-align: center;
-}
-
-.leaveMarginTop {
-    // margin-top: 24px;
-}
-
-.btnStart {
-    color: black;
-}
-
-.puzzleArea {
-    border: 3px solid #1879de69;
-    border-radius: 5px;
-    background: #303030;
-    max-width: 530px;
-    border: 1px solid #3a8049;
-}
-
-.gameplayBG {
-    background: #bdc3c7;
-    /* fallback for old browsers */
-    background: -webkit-linear-gradient(to right, #2c3e50, #bdc3c7);
-    /* Chrome 10-25, Safari 5.1-6 */
-    background: linear-gradient(to right, #2c3e50, #bdc3c7);
-    /* W3C, IE 10+/ Edge, Firefox 16+, Chrome 26+, Opera 12+, Safari 7+ */
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    /* The following will size the video to fit the full container. Not necessary, just nice.*/
-    min-width: 100%;
-    min-height: 100%;
-    -webkit-transform: translate(-50%, -50%);
-    -moz-transform: translate(-50%, -50%);
-    -ms-transform: translate(-50%, -50%);
-    transform: translate(-50%, -50%);
-    z-index: 0;
-}
-
-.bgColorLinen .vid {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    /* The following will size the video to fit the full container. Not necessary, just nice.*/
-    min-width: 100%;
-    min-height: 100%;
-    -webkit-transform: translate(-50%, -50%);
-    -moz-transform: translate(-50%, -50%);
-    -ms-transform: translate(-50%, -50%);
-    transform: translate(-50%, -50%);
-    z-index: 0;
-}
-
-.btnStartNow {
-    background-color: #e13838;
-}
-
-.gameFont {
-    font-family: Helvetica;
-    font-weight: bold;
-    border: 2px solid;
-    font-size: 14px;
-}
-
-.timerStyle {
-    color: white;
-    font-weight: bold;
-    font-size: 25px;
-}
-
-.cntntGP {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-}
-
-.bgColorLinen .cntntGP {
-    position: relative;
-    z-index: 1;
-    padding: 7px;
-    top: 7%;
-}
-
-div[scrollx=true] {
-    display: flex;
-    flex-wrap: nowrap;
-    overflow-x: auto;
-
-    &::-webkit-scrollbar {
-        display: none;
-    }
-
-    .scroll-item {
-        flex: 0 0 auto;
-    }
-}
-
-.bigBtn {
-    // height: 30px;
-    background-image: url("../../assets/imgs/img/buttonBG.png");
+.mainBg {
+    background: #101010;
+    background-repeat: no-repeat;
     background-size: cover;
-    width: 128px;
-    height: 41px;
-    margin: 10px;
-    border-radius: 12px;
-    color: #cdcdcd;
-    font-size: 15px;
-    width: 155px;
-    font-family: cursive;
-    border: black;
-    background: black;
-    border: 3px solid #3a8049;
-    height: 55px;
 }
-
-
-.medBtn {
-    // height: 30px;
-    background-image: url("../../assets/imgs/img/buttonBG.png");
-    background-size: cover;
-    width: 128px;
-    height: 41px;
-    margin: 10px;
-    border-radius: 12px;
-    color: #cdcdcd;
-    font-size: 15px;
-    width: 130px;
-    font-family: cursive;
-    border: black;
-    background: black;
-    border: 3px solid #3a8049;
-    height: 55px;
-}
-
-.slideInRight,
-.slideInLeft {
-    animation-duration: 3s;
-    /* Speed up the animation */
-    animation-fill-mode: both;
-    /* Keep the state of the animation after it finishes */
-}
-
-/* Define your animations with the appropriate keyframes if not already done */
-@keyframes slideInRight {
-    from {
-        transform: translateX(-100%);
-    }
-
-    to {
-        transform: translateX(0);
-    }
-}
-
-@keyframes slideInLeft {
-    from {
-        transform: translateX(100%);
-    }
-
-    to {
-        transform: translateX(0);
-    }
-}
-
-.handCls{
-    z-index: 5;
-}
-
-  .help-button {
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    font-size: 24px;
-    // Additional styling as needed
+ion-content {
+    --background: none;
   }
-.puzzleTip {
-    margin-top: 10px; /* Adjust as needed */
-    padding: 10px;
-    background-color: #f8f9fa; /* Light background, can be changed */
-    border-radius: 5px;
-    text-align: center;
-    font-size: 13px; /* Adjust font size as needed */
-    color: #333; /* Text color */
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1); /* Optional: adds a subtle shadow */
-    opacity: 0; /* Tip is initially invisible */
-    transition: opacity 1s ease-in-out; 
-}
 
-.puzzleTip.visible {
-    opacity: 1; /* Tip becomes fully visible */
-}
+
+// /* src/app/tab1/tab1.page.scss */
+// canvas {
+//     display: block;
+//     width: 100%;
+//     height: 400px; /* Set your desired height */
+//   }
+  
+//   @media (min-width: 768px) {
+//     canvas {
+//       height: 600px; /* Adjust height for larger screens if necessary */
+//     }
+//   }
+  
+  .tab-bar {
+    display: flex;
+    justify-content: center;
+    margin: 48px;
+    gap: 7px;
+    height: 50px;
+    margin: 48px 0 48px;
+  }
+  
+  .tab-button1{
+    padding: 10px 20px;
+    border: none;
+    background-color: #f0f0f0;
+    cursor: pointer;
+    border-radius: 5px 0 5px;
+    transition: width 0.3s;
+    width: 80px;
+  }
+  
+  .tab-button1.active {
+    background-color: #3cba9f;
+    color: white;
+    width: 100px;
+  }
+  
+
+  .chart-description {
+    text-align: center;
+    color: white;
+    margin: 25px;
+    font-size: 14px;
+  }
