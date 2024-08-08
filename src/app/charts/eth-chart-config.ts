@@ -11,7 +11,9 @@ export function getETHChartConfig(dates: Date[], prices: number[], timeUnit: 'ho
           data: prices,
           borderColor: '#ff6384',
           fill: false,
-          borderWidth: 1.5  // Adjust line width here
+          borderWidth: 1.5,  // Adjust line width here
+          pointRadius: 5,  // Adjust point size here
+          pointHoverRadius: 7  // Adjust hover point size here
         }
       ]
     },
