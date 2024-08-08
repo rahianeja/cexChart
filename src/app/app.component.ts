@@ -22,7 +22,7 @@ export class AppComponent {
 
     const admobOptions: AdMobInitializationOptions = {
       testingDevices: [''],
-      initializeForTesting: false, //istesting
+      initializeForTesting: false, //isTesting
       // other properties if needed...
     };
     
@@ -39,7 +39,7 @@ export class AppComponent {
     // AdMob.initialize({
     //   requestTrackingAuthorization: true,
     //   testingDevices: [''],
-    //   initializeForTesting: true, //istesting
+    //   initializeForTesting: false, //isTesting
     // });
     this.translate.setDefaultLang('en'); 
     this.translate.use('en');

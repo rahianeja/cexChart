@@ -1,6 +1,6 @@
 import { ChartConfiguration } from 'chart.js';
 
-export function getBTCChartConfig(dates: Date[], prices: number[], timeUnit: 'hour' | 'day' | 'week' | 'month'): ChartConfiguration {
+export function getBTCChartConfig(dates: Date[], prices: number[], timeUnit: 'hour' | 'day' ): ChartConfiguration {
   return {
     type: 'line',
     data: {
@@ -11,7 +11,9 @@ export function getBTCChartConfig(dates: Date[], prices: number[], timeUnit: 'ho
           data: prices,
           borderColor: '#3cba9f',
           fill: false,
-          borderWidth: 1.5  // Adjust line width here
+          borderWidth: 1.5,  // Adjust line width here
+          pointRadius: 5,  // Adjust point size here
+          pointHoverRadius: 7  // Adjust hover point size here
         }
       ]
     },

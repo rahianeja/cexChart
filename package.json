@@ -41,6 +41,7 @@
     "hammerjs": "^2.0.8",
     "ionicons": "^7.0.0",
     "jquery": "^3.7.0",
+    "moment-timezone": "^0.5.45",
     "ngx-chartjs": "^0.0.1",
     "rxjs": "~7.8.0",
     "tslib": "^2.3.0",
