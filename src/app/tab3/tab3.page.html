@@ -4,14 +4,37 @@
         <button class="tab-button1" id="weekTab1" (click)="updateChart('week')">Week</button>
         <button class="tab-button1" id="monthTab1" (click)="updateChart('month')">Month</button>
       </div>
-      <div *ngIf="chartConfig.heatmapChart">
-        <canvas id="canvasHeatmap" width="400" height="400"></canvas>
+
+      <!-- Original Heatmap -->
+      <div *ngIf="chartConfig.heatmapChart" class="chart-container">
+        <div *ngIf="loading.heatmapChart" class="loading-container">
+          <ion-spinner name="crescent"></ion-spinner>
+          <p>Loading Heatmap...</p>
+        </div>
+        <canvas [class.hidden]="loading.heatmapChart" id="canvasHeatmap" width="400" height="400"></canvas>
+        <div class="chart-description">
+          <p>
+            This chart displays the price of the asset over time (in yellow) along with a liquidity heatmap overlay (in cyan). 
+            The brightness of the heatmap indicates the level of liquidity, with brighter points representing higher trading volumes.
+          </p>
+        </div>
       </div>
-      <div class="chart-description" *ngIf="chartConfig.heatmapChart">
-        <p>
-          This chart displays the price of the asset over time (in yellow) along with a liquidity heatmap overlay (in cyan). The brightness of the heatmap indicates the level of liquidity, with brighter points representing higher trading volumes. Use this to identify periods of high liquidity, which can indicate significant trading activity and potential price volatility.
-        </p>
+
+      <!-- Advanced Heatmap -->
+      <div *ngIf="chartConfig.advancedHeatmapChart" class="chart-container">
+        <div *ngIf="loading.advancedHeatmapChart" class="loading-container">
+          <ion-spinner name="crescent"></ion-spinner>
+          <p>Loading Advanced Analysis...</p>
+        </div>
+        <canvas [class.hidden]="loading.advancedHeatmapChart" id="canvasAdvancedHeatmap" width="400" height="400"></canvas>
+        <div class="chart-description">
+          <p>
+            Advanced analysis showing price (gold), volume intensity (green/red), and volume trend (purple dashed). 
+            Green areas indicate positive price movement, red shows negative. The purple line tracks the 5-period volume average.
+          </p>
+        </div>
       </div>
+
       <div class="banner-placeholder">
         <!-- This is the ad container -->
       </div>
