@@ -6,6 +6,7 @@ import 'chartjs-adapter-date-fns';
 import { getBTCChartConfig } from '../charts/btc-chart-config';
 import { getBTCChartVariantConfig } from '../charts/btc-chart-variant-config';
 import { getETHChartConfig } from '../charts/eth-chart-config';
+import { getVolatilityChartConfig } from '../charts/volatility-chart-config';
 import { AdMob, BannerAdOptions, BannerAdPosition, BannerAdSize } from '@capacitor-community/admob';
 import { AdOptions, AdLoadInfo, InterstitialAdPluginEvents } from '@capacitor-community/admob';
 import { getETHChartVariantConfig } from '../charts/eth-chart-variant-config';
@@ -34,6 +35,7 @@ export class Tab1Page implements OnInit, OnDestroy {
   public btcChart2: any;
   public ethChart: any;
   public ethChart2: any;
+  public volatilityChart: any;
   private timeFrame: 'day' | 'week' | 'month' = 'month';
   private charts: { [key: string]: Chart } = {};
   private orderBookUpdateInterval: any;
@@ -44,7 +46,8 @@ export class Tab1Page implements OnInit, OnDestroy {
     ethChart: true,
     ethChart2: false,
     marketDepth: true,
-    orderBook: true
+    orderBook: true,
+    volatility: true
   };
 
   public loading = {
@@ -53,7 +56,8 @@ export class Tab1Page implements OnInit, OnDestroy {
     ethChart: false,
     ethChart2: false,
     marketDepth: false,
-    orderBook: false
+    orderBook: false,
+    volatility: false
   };
 
   constructor(
@@ -248,15 +252,11 @@ export class Tab1Page implements OnInit, OnDestroy {
     let dates: Date[] = [];
     let prices: number[] = [];
   
-    // Fetch user's timezone
     const userTimezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
   
     if (this.timeFrame === 'day') {
       const data1h = JSON.parse(_data.data1h);
-  
-      // Pick the last 15 items from data1h
       const filteredData = data1h.slice(-15);
-  
       dates = filteredData.map((item: number[]) => 
         moment.utc(item[0] * 1000).tz(userTimezone).toDate()
       );
@@ -268,14 +268,10 @@ export class Tab1Page implements OnInit, OnDestroy {
       if (this.timeFrame === 'week') {
         const sevenDaysAgo = new Date();
         sevenDaysAgo.setDate(today.getDate() - 7);
-  
-        // Filter data to include only the last 7 days
         const filteredData = data1d.filter((item: number[]) => {
           const date = new Date(item[0] * 1000);
           return date >= sevenDaysAgo && date <= today;
         });
-  
-        // Ensure we get exactly 15 points (in case there are fewer than 7 days available)
         dates = filteredData.map((item: number[]) => 
           moment.utc(item[0] * 1000).tz(userTimezone).toDate()
         ).slice(-10);
@@ -283,14 +279,10 @@ export class Tab1Page implements OnInit, OnDestroy {
       } else if (this.timeFrame === 'month') {
         const thirtyDaysAgo = new Date();
         thirtyDaysAgo.setDate(today.getDate() - 30);
-  
-        // Filter data to include only the last 30 days
         const filteredData = data1d.filter((item: number[]) => {
           const date = new Date(item[0] * 1000);
           return date >= thirtyDaysAgo && date <= today;
         });
-  
-        // Ensure we get exactly 15 points (in case there are fewer than 30 days available)
         dates = filteredData.map((item: number[]) => 
           moment.utc(item[0] * 1000).tz(userTimezone).toDate()
         ).slice(-15);
@@ -299,12 +291,18 @@ export class Tab1Page implements OnInit, OnDestroy {
     }
   
     setTimeout(() => {
-      // Destroy existing chart instance if it exists
       if (this.btcChart) {
         this.btcChart.destroy();
       }
-  
       this.btcChart = new Chart('canvasBTC', getBTCChartConfig(dates, prices, this.getTimeUnit(this.timeFrame)));
+
+      // Create volatility chart if enabled
+      if (this.chartConfig.volatility) {
+        if (this.volatilityChart) {
+          this.volatilityChart.destroy();
+        }
+        this.volatilityChart = new Chart('volatilityChart', getVolatilityChartConfig(dates, prices, this.getTimeUnit(this.timeFrame)));
+      }
     }, 0);
   }
   
@@ -502,6 +500,9 @@ export class Tab1Page implements OnInit, OnDestroy {
       clearInterval(this.orderBookUpdateInterval);
     }
     // Destroy all charts
+    if (this.volatilityChart) {
+      this.volatilityChart.destroy();
+    }
     Object.values(this.charts).forEach(chart => chart.destroy());
     this.cacheService.clear();
   }

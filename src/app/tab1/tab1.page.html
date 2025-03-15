@@ -54,6 +54,15 @@
     <canvas [class.hidden]="loading.orderBook" id="orderBookChart" width="400" height="400"></canvas>
   </div>
 
+  <div *ngIf="chartConfig.volatility" class="chart-container">
+    <h3>Price Volatility</h3>
+    <div *ngIf="loading.volatility" class="loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Loading Volatility Chart...</p>
+    </div>
+    <canvas [class.hidden]="loading.volatility" id="volatilityChart" width="400" height="400"></canvas>
+  </div>
+
   <div class="banner-placeholder">
     <!-- This is the ad container -->
   </div>
