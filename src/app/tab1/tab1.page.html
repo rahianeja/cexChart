@@ -6,28 +6,52 @@
   </div>
 
   <div *ngIf="chartConfig.btcChart2" class="chart-container">
-    <canvas id="canvasBTC2" width="400" height="400"></canvas>
+    <div *ngIf="loading.btcChart2" class="loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Loading BTC Chart...</p>
+    </div>
+    <canvas [class.hidden]="loading.btcChart2" id="canvasBTC2" width="400" height="400"></canvas>
   </div>
 
   <div *ngIf="chartConfig.btcChart" class="chart-container">
-    <canvas id="canvasBTC" width="400" height="400"></canvas>
+    <div *ngIf="loading.btcChart" class="loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Loading BTC Chart...</p>
+    </div>
+    <canvas [class.hidden]="loading.btcChart" id="canvasBTC" width="400" height="400"></canvas>
   </div>
 
   <div *ngIf="chartConfig.ethChart2" class="chart-container">
-    <canvas id="canvasETH2" width="400" height="400"></canvas>
+    <div *ngIf="loading.ethChart2" class="loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Loading ETH Chart...</p>
+    </div>
+    <canvas [class.hidden]="loading.ethChart2" id="canvasETH2" width="400" height="400"></canvas>
   </div>
 
   <div *ngIf="chartConfig.ethChart" class="chart-container">
-    <canvas id="canvasETH" width="400" height="400"></canvas>
+    <div *ngIf="loading.ethChart" class="loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Loading ETH Chart...</p>
+    </div>
+    <canvas [class.hidden]="loading.ethChart" id="canvasETH" width="400" height="400"></canvas>
   </div>
 
   <div *ngIf="chartConfig.marketDepth" class="chart-container">
-    <canvas id="marketDepthChart" width="400" height="400"></canvas>
+    <div *ngIf="loading.marketDepth" class="loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Loading Market Depth...</p>
+    </div>
+    <canvas [class.hidden]="loading.marketDepth" id="marketDepthChart" width="400" height="400"></canvas>
   </div>
 
   <div *ngIf="chartConfig.orderBook" class="chart-container">
     <h3>Order Book</h3>
-    <canvas id="orderBookChart" width="400" height="400"></canvas>
+    <div *ngIf="loading.orderBook" class="loading-container">
+      <ion-spinner name="crescent"></ion-spinner>
+      <p>Loading Order Book...</p>
+    </div>
+    <canvas [class.hidden]="loading.orderBook" id="orderBookChart" width="400" height="400"></canvas>
   </div>
 
   <div class="banner-placeholder">

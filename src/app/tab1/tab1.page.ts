@@ -1,5 +1,6 @@
 import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CexioService } from '../../app/services/cexservice';
+import { CacheService } from '../../app/services/cache.service';
 import { Chart, registerables } from 'chart.js';
 import 'chartjs-adapter-date-fns';
 import { getBTCChartConfig } from '../charts/btc-chart-config';
@@ -33,7 +34,7 @@ export class Tab1Page implements OnInit, OnDestroy {
   public btcChart2: any;
   public ethChart: any;
   public ethChart2: any;
-  private timeFrame: 'day' | 'week' | 'month' = 'day';
+  private timeFrame: 'day' | 'week' | 'month' = 'month';
   private charts: { [key: string]: Chart } = {};
   private orderBookUpdateInterval: any;
 
@@ -46,7 +47,19 @@ export class Tab1Page implements OnInit, OnDestroy {
     orderBook: true
   };
 
-  constructor(private cexioService: CexioService) {
+  public loading = {
+    btcChart: false,
+    btcChart2: false,
+    ethChart: false,
+    ethChart2: false,
+    marketDepth: false,
+    orderBook: false
+  };
+
+  constructor(
+    private cexioService: CexioService,
+    private cacheService: CacheService
+  ) {
     Chart.register(...registerables);
   }
 
@@ -120,6 +133,22 @@ export class Tab1Page implements OnInit, OnDestroy {
 
   fetchBTCPriceData() {
     const pair = 'BTC/USD';
+    const cacheKey = `btc-${this.timeFrame}`;
+    const cachedData = this.cacheService.get(cacheKey);
+
+    if (cachedData) {
+      if (this.chartConfig.btcChart) {
+        this.makeBTCChart(cachedData);
+      }
+      if (this.chartConfig.btcChart2) {
+        this.makeBTCChartVariant(cachedData);
+      }
+      return;
+    }
+
+    this.loading.btcChart = true;
+    this.loading.btcChart2 = true;
+
     const today = new Date();
     let startDate = new Date();
     if (this.timeFrame === 'day') {
@@ -131,37 +160,58 @@ export class Tab1Page implements OnInit, OnDestroy {
     }
     const dateStr = startDate.toISOString().split('T')[0].replace(/-/g, '');
   
-    this.cexioService.getPriceData(pair, dateStr).subscribe(response => {
-      console.log(JSON.stringify(response));
-      if (this.chartConfig.btcChart) {
-        this.makeBTCChart(response);
+    this.cexioService.getPriceData(pair, dateStr).subscribe({
+      next: (response) => {
+        this.cacheService.set(cacheKey, response);
+        if (this.chartConfig.btcChart) {
+          this.makeBTCChart(response);
+        }
+        if (this.chartConfig.btcChart2) {
+          this.makeBTCChartVariant(response);
+        }
+      },
+      error: (error) => {
+        console.error('Error fetching data', error);
+      },
+      complete: () => {
+        this.loading.btcChart = false;
+        this.loading.btcChart2 = false;
       }
-      if (this.chartConfig.btcChart2) {
-        this.makeBTCChartVariant(response);
-      }
-    }, error => {
-      console.error('Error fetching data', error);
     });
   }
 
   fetchETHPriceData() {
     const pair = 'ETH/USD';
+    const cacheKey = `eth-${this.timeFrame}`;
+    const cachedData = this.cacheService.get(cacheKey);
+
+    if (cachedData) {
+      if (this.chartConfig.ethChart) {
+        this.makeETHChart(cachedData);
+      }
+      if (this.chartConfig.ethChart2) {
+        this.makeETHChartVariant(cachedData);
+      }
+      return;
+    }
+
+    this.loading.ethChart = true;
+    this.loading.ethChart2 = true;
+
     const today = new Date();
     let startDate = new Date();
-  
     if (this.timeFrame === 'day') {
-      startDate.setHours(today.getHours() - 21); // Show data for the last 21 hours
+      startDate.setHours(today.getHours() - 21);
     } else if (this.timeFrame === 'week') {
-      startDate.setDate(today.getDate() - 1); // Show data from 7 days before
+      startDate.setDate(today.getDate() - 1);
     } else if (this.timeFrame === 'month') {
-      startDate.setDate(today.getDate() - 1); // Show data from 30 days before
+      startDate.setDate(today.getDate() - 1);
     }
-  
     const dateStr = startDate.toISOString().split('T')[0].replace(/-/g, '');
   
-    this.cexioService.getPriceData(pair, dateStr).subscribe(
-      response => {
-        console.log(JSON.stringify(response));
+    this.cexioService.getPriceData(pair, dateStr).subscribe({
+      next: (response) => {
+        this.cacheService.set(cacheKey, response);
         if (this.chartConfig.ethChart) {
           this.makeETHChart(response);
         }
@@ -169,10 +219,14 @@ export class Tab1Page implements OnInit, OnDestroy {
           this.makeETHChartVariant(response);
         }
       },
-      error => {
+      error: (error) => {
         console.error('Error fetching data', error);
+      },
+      complete: () => {
+        this.loading.ethChart = false;
+        this.loading.ethChart2 = false;
       }
-    );
+    });
   }
 
   makeETHChartVariant(_data: any) {
@@ -406,8 +460,25 @@ export class Tab1Page implements OnInit, OnDestroy {
   }
 
   updateOrderBook() {
+    const cacheKey = 'orderbook';
+    const cachedData = this.cacheService.get<OrderBookData>(cacheKey);
+
+    if (cachedData) {
+      if (this.chartConfig.orderBook) {
+        this.createOrderBookVisualization(cachedData);
+      }
+      if (this.chartConfig.marketDepth) {
+        this.createMarketDepthChart(cachedData);
+      }
+      return;
+    }
+
+    this.loading.orderBook = true;
+    this.loading.marketDepth = true;
+
     this.cexioService.getOrderBook().subscribe({
       next: (data: OrderBookData) => {
+        this.cacheService.set(cacheKey, data);
         if (this.chartConfig.orderBook) {
           this.createOrderBookVisualization(data);
         }
@@ -417,6 +488,10 @@ export class Tab1Page implements OnInit, OnDestroy {
       },
       error: (error: Error) => {
         console.error('Error fetching order book:', error.message);
+      },
+      complete: () => {
+        this.loading.orderBook = false;
+        this.loading.marketDepth = false;
       }
     });
   }
@@ -428,5 +503,6 @@ export class Tab1Page implements OnInit, OnDestroy {
     }
     // Destroy all charts
     Object.values(this.charts).forEach(chart => chart.destroy());
+    this.cacheService.clear();
   }
 }
