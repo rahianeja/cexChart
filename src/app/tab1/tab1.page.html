@@ -5,21 +5,29 @@
     <button class="tab-button" id="monthTab" (click)="updateChart('month')">Month</button>
   </div>
 
-  <div *ngIf="chartConfig.btcChart2">
+  <div *ngIf="chartConfig.btcChart2" class="chart-container">
     <canvas id="canvasBTC2" width="400" height="400"></canvas>
   </div>
-  <div *ngIf="chartConfig.btcChart">
+
+  <div *ngIf="chartConfig.btcChart" class="chart-container">
     <canvas id="canvasBTC" width="400" height="400"></canvas>
   </div>
 
-  <div *ngIf="chartConfig.ethChart2">
+  <div *ngIf="chartConfig.ethChart2" class="chart-container">
     <canvas id="canvasETH2" width="400" height="400"></canvas>
   </div>
 
- 
-
-  <div *ngIf="chartConfig.ethChart">
+  <div *ngIf="chartConfig.ethChart" class="chart-container">
     <canvas id="canvasETH" width="400" height="400"></canvas>
+  </div>
+
+  <div *ngIf="chartConfig.marketDepth" class="chart-container">
+    <canvas id="marketDepthChart" width="400" height="400"></canvas>
+  </div>
+
+  <div *ngIf="chartConfig.orderBook" class="chart-container">
+    <h3>Order Book</h3>
+    <canvas id="orderBookChart" width="400" height="400"></canvas>
   </div>
 
   <div class="banner-placeholder">

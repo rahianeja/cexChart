@@ -1,4 +1,4 @@
-import { Component, OnInit } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CexioService } from '../../app/services/cexservice';
 import { Chart, registerables } from 'chart.js';
 import 'chartjs-adapter-date-fns';
@@ -9,25 +9,41 @@ import { AdMob, BannerAdOptions, BannerAdPosition, BannerAdSize } from '@capacit
 import { AdOptions, AdLoadInfo, InterstitialAdPluginEvents } from '@capacitor-community/admob';
 import { getETHChartVariantConfig } from '../charts/eth-chart-variant-config';
 import * as moment from 'moment-timezone';
+import { getOrderBookVisualizationConfig } from '../charts/orderbook-visualization-config';
+import { getMarketDepthConfig } from '../charts/market-depth-config';
 
+interface OrderBookData {
+  ok: string;
+  data: {
+    timestamp: number;
+    currency1: string;
+    currency2: string;
+    bids: [string, string][];
+    asks: [string, string][];
+  };
+}
 
 @Component({
   selector: 'app-tab1',
   templateUrl: 'tab1.page.html',
   styleUrls: ['tab1.page.scss']
 })
-export class Tab1Page implements OnInit {
+export class Tab1Page implements OnInit, OnDestroy {
   public btcChart: any;
   public btcChart2: any;
   public ethChart: any;
   public ethChart2: any;
   private timeFrame: 'day' | 'week' | 'month' = 'day';
+  private charts: { [key: string]: Chart } = {};
+  private orderBookUpdateInterval: any;
 
   public chartConfig = {
     btcChart: true,
-    btcChart2: true,
+    btcChart2: false,
     ethChart: true,
-    ethChart2: true,
+    ethChart2: false,
+    marketDepth: true,
+    orderBook: true
   };
 
   constructor(private cexioService: CexioService) {
@@ -37,6 +53,14 @@ export class Tab1Page implements OnInit {
   ngOnInit() {
     this.updateChart(this.timeFrame);
     this.showBanner();
+    
+    // Initial order book update
+    this.updateOrderBook();
+    
+    // Set up interval for order book updates (every 30 seconds)
+    this.orderBookUpdateInterval = setInterval(() => {
+      this.updateOrderBook();
+    }, 30000);
   }
 
   async showBanner() {
@@ -60,22 +84,21 @@ export class Tab1Page implements OnInit {
     if (this.chartConfig.ethChart || this.chartConfig.ethChart2) {
       this.fetchETHPriceData();
     }
+    this.updateOrderBook();
   
     // Update active class for buttons
     document.querySelectorAll('.tab-button').forEach(btn => btn.classList.remove('active'));
     document.getElementById(`${timeFrame}Tab`)?.classList.add('active');
   
     let count = localStorage.getItem('opencount');
-    if (count)
-      localStorage.setItem('opencount', `${parseInt(count) + 1}`);
-    else {
-      count = '1';
+    if (count) {
+      const newCount = parseInt(count) + 1;
+      localStorage.setItem('opencount', newCount.toString());
+      if (newCount % 9 === 0) {
+        this.interstitial();
+      }
+    } else {
       localStorage.setItem('opencount', '1');
-    }
-    if (count && parseInt(count) % 9 === 0) {
-      console.log("count is : " + count);
-      console.log("show interstitial for count ");
-      this.interstitial();
     }
   }
   
@@ -324,5 +347,86 @@ export class Tab1Page implements OnInit {
       default:
         return 'day';
     }
+  }
+
+  createMarketDepthChart(orderBookData: OrderBookData) {
+    try {
+      if (this.charts['marketDepth']) {
+        this.charts['marketDepth'].destroy();
+      }
+
+      if (!orderBookData?.data?.bids || !orderBookData?.data?.asks) {
+        return;
+      }
+
+      const canvas = document.getElementById('marketDepthChart') as HTMLCanvasElement;
+      if (!canvas) {
+        return;
+      }
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        return;
+      }
+
+      this.charts['marketDepth'] = new Chart(ctx, getMarketDepthConfig(orderBookData.data.bids, orderBookData.data.asks));
+    } catch (error) {
+      if (error instanceof Error) {
+        console.error('Error creating market depth chart:', error.message);
+      }
+    }
+  }
+
+  createOrderBookVisualization(orderBookData: OrderBookData) {
+    try {
+      if (this.charts['orderBook']) {
+        this.charts['orderBook'].destroy();
+      }
+
+      if (!orderBookData?.data?.bids || !orderBookData?.data?.asks) {
+        return;
+      }
+
+      const canvas = document.getElementById('orderBookChart') as HTMLCanvasElement;
+      if (!canvas) {
+        return;
+      }
+
+      const ctx = canvas.getContext('2d');
+      if (!ctx) {
+        return;
+      }
+
+      this.charts['orderBook'] = new Chart(ctx, getOrderBookVisualizationConfig(orderBookData.data.bids, orderBookData.data.asks));
+    } catch (error) {
+      if (error instanceof Error) {
+        console.error('Error creating order book chart:', error.message);
+      }
+    }
+  }
+
+  updateOrderBook() {
+    this.cexioService.getOrderBook().subscribe({
+      next: (data: OrderBookData) => {
+        if (this.chartConfig.orderBook) {
+          this.createOrderBookVisualization(data);
+        }
+        if (this.chartConfig.marketDepth) {
+          this.createMarketDepthChart(data);
+        }
+      },
+      error: (error: Error) => {
+        console.error('Error fetching order book:', error.message);
+      }
+    });
+  }
+
+  ngOnDestroy() {
+    // Clear the interval when component is destroyed
+    if (this.orderBookUpdateInterval) {
+      clearInterval(this.orderBookUpdateInterval);
+    }
+    // Destroy all charts
+    Object.values(this.charts).forEach(chart => chart.destroy());
   }
 }
